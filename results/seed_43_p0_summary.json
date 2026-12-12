@@ -1,0 +1,45 @@
+{
+  "seed": 43,
+  "input_structure": "data/structures/seed_43_quenched.extxyz",
+  "output_structure": "data/structures/seed_43_p0.extxyz",
+  "method": "FrechetCellFilter + LBFGS",
+  "fmax_target_eV_per_A": 0.001,
+  "max_steps": 1000,
+  "steps_taken": 617,
+  "converged": true,
+  "cap_hit": false,
+  "wall_seconds": 1195.0914175000507,
+  "final_state": {
+    "density_g_cm3": 6.923762617381523,
+    "potential_energy_eV": -652.7598625873829,
+    "fmax_eV_per_A": 0.001007244050791225,
+    "max_abs_stress_GPa": 0.005009458488848139,
+    "pressure_GPa": -0.0016617215836406678,
+    "stress_voigt_GPa": [
+      0.0014663512630958958,
+      0.005009458488848139,
+      -0.0014906450010220313,
+      -0.00248492137035593,
+      -0.0017600448286823039,
+      0.0028710982436017493
+    ],
+    "volume_A3": 1907.7073387488792,
+    "lattice_A": [
+      [
+        12.196593498567882,
+        -0.09000563354460472,
+        0.6357050406764004
+      ],
+      [
+        -0.08758780848640604,
+        12.60453000469233,
+        0.31835823008513764
+      ],
+      [
+        0.6606954018930274,
+        0.33311578041065354,
+        12.453011365651575
+      ]
+    ]
+  }
+}

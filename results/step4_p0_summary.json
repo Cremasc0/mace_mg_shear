@@ -1,0 +1,59 @@
+{
+  "step": "4a",
+  "input_structure": "data/structures/glass_quenched.extxyz",
+  "output_structure": "data/structures/glass_p0.extxyz",
+  "method": "FrechetCellFilter + LBFGS",
+  "max_steps": 500,
+  "fmax_target_eV_per_A": 0.005,
+  "steps_taken": 360,
+  "converged": true,
+  "cap_hit": false,
+  "wall_seconds": 847.5886618001387,
+  "initial_state": {
+    "potential_energy_eV": -647.6028485748162,
+    "fmax_eV_per_A": 1.8531316772017028,
+    "stress_voigt_GPa": [
+      -2.022812009056549,
+      -1.5672735296472426,
+      -2.229043070300864,
+      0.3346439047502531,
+      -0.7884469279588179,
+      0.2878579060372639
+    ],
+    "max_abs_stress_GPa": 2.229043070300864
+  },
+  "final_state": {
+    "potential_energy_eV": -652.5976025847664,
+    "fmax_eV_per_A": 0.004920216999132732,
+    "stress_voigt_GPa": [
+      0.012171987525185663,
+      0.01318273316373474,
+      0.006308255454956005,
+      0.005674890242032225,
+      -0.00918900464734042,
+      -0.0017563602545192605
+    ],
+    "max_abs_stress_GPa": 0.01318273316373474,
+    "pressure_GPa": -0.010554325381292135,
+    "residual_stress_ok": true,
+    "density_g_cm3": 6.9530514299025326,
+    "volume_A3": 1899.6713730792922,
+    "lattice_A": [
+      [
+        12.438017598292857,
+        -0.17747297959028213,
+        0.11078747595504307
+      ],
+      [
+        -0.17795136093259425,
+        12.407280609256405,
+        0.03261972909979566
+      ],
+      [
+        0.10899214673347883,
+        0.03353859820267652,
+        12.313379032544537
+      ]
+    ]
+  }
+}

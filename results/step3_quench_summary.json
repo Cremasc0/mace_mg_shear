@@ -1,0 +1,71 @@
+{
+  "step": 3,
+  "model": {
+    "label": "mace-omat-0-medium",
+    "checkpoint_key": "medium-omat-0",
+    "device": "cpu",
+    "default_dtype": "float64",
+    "model_load_seconds": 4.676986699923873
+  },
+  "composition": "Cu46.3Zr46.3Al7.4",
+  "n_atoms": 108,
+  "starting_structure": "data/step2_after_md.extxyz",
+  "output_structure": "data/structures/glass_quenched.extxyz",
+  "protocol": {
+    "ensemble": "Langevin NVT",
+    "timestep_fs": 2.0,
+    "friction_per_fs": 0.01,
+    "melt_temperature_K": 2000.0,
+    "quench_start_temperature_K": 2000.0,
+    "quench_end_temperature_K": 300.0,
+    "melt_steps": 750,
+    "quench_steps": 1250,
+    "equil_steps": 500,
+    "total_steps": 2500,
+    "total_simulated_ps": 5.0,
+    "quench_rate_K_per_s": 679999999999999.9,
+    "quench_rate_note": "fast pilot quench; not a replication of arXiv:2611.34156"
+  },
+  "phases": {
+    "melt": {
+      "steps": 750,
+      "seconds": 1722.1876820991747,
+      "mean_temperature_K": 2053.5833375356124,
+      "min_temperature_K": 1648.6580310056434,
+      "max_temperature_K": 2578.0070058703304,
+      "simulated_ps": 1.5
+    },
+    "quench": {
+      "steps": 1250,
+      "seconds": 2731.2569329990074,
+      "mean_temperature_K": 1223.4039520166243,
+      "min_temperature_K": 352.6691303472626,
+      "max_temperature_K": 2415.646430144916,
+      "simulated_ps": 2.5
+    },
+    "equil": {
+      "steps": 500,
+      "seconds": 1277.4513101007324,
+      "mean_temperature_K": 315.17117598016887,
+      "min_temperature_K": 247.65839154491883,
+      "max_temperature_K": 375.06534038424496,
+      "simulated_ps": 1.0
+    }
+  },
+  "initial_state": {
+    "potential_energy_eV": -615.6891961920649,
+    "temperature_K": 0.0,
+    "fmax_eV_per_A": 4.195017820140748,
+    "density_g_cm3": 6.999999999999999,
+    "volume_A3": 1886.9303938476974
+  },
+  "final_state": {
+    "potential_energy_eV": -647.6028485792347,
+    "temperature_K": 283.5421761959715,
+    "fmax_eV_per_A": 1.8531316402553342,
+    "density_g_cm3": 6.999999999999999,
+    "volume_A3": 1886.9303938476974
+  },
+  "wall_seconds": 5739.12131200009,
+  "log": "results/step3_quench_log.csv"
+}

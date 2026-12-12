@@ -1,0 +1,2429 @@
+{
+  "pilot": {
+    "name": "Cu-Zr-Al glass shear-stiffness feasibility pilot",
+    "model": "mace-omat-0-medium",
+    "scope": "Steps 3-6 only; not a replication of arXiv:2611.34156; no experimental comparison"
+  },
+  "model": {
+    "label": "mace-omat-0-medium",
+    "checkpoint_key": "medium-omat-0",
+    "device": "cpu",
+    "default_dtype": "float64",
+    "model_load_seconds": 4.188501399941742
+  },
+  "step3_quench": {
+    "step": 3,
+    "model": {
+      "label": "mace-omat-0-medium",
+      "checkpoint_key": "medium-omat-0",
+      "device": "cpu",
+      "default_dtype": "float64",
+      "model_load_seconds": 4.676986699923873
+    },
+    "composition": "Cu46.3Zr46.3Al7.4",
+    "n_atoms": 108,
+    "starting_structure": "data/step2_after_md.extxyz",
+    "output_structure": "data/structures/glass_quenched.extxyz",
+    "protocol": {
+      "ensemble": "Langevin NVT",
+      "timestep_fs": 2.0,
+      "friction_per_fs": 0.01,
+      "melt_temperature_K": 2000.0,
+      "quench_start_temperature_K": 2000.0,
+      "quench_end_temperature_K": 300.0,
+      "melt_steps": 750,
+      "quench_steps": 1250,
+      "equil_steps": 500,
+      "total_steps": 2500,
+      "total_simulated_ps": 5.0,
+      "quench_rate_K_per_s": 679999999999999.9,
+      "quench_rate_note": "fast pilot quench; not a replication of arXiv:2611.34156"
+    },
+    "phases": {
+      "melt": {
+        "steps": 750,
+        "seconds": 1722.1876820991747,
+        "mean_temperature_K": 2053.5833375356124,
+        "min_temperature_K": 1648.6580310056434,
+        "max_temperature_K": 2578.0070058703304,
+        "simulated_ps": 1.5
+      },
+      "quench": {
+        "steps": 1250,
+        "seconds": 2731.2569329990074,
+        "mean_temperature_K": 1223.4039520166243,
+        "min_temperature_K": 352.6691303472626,
+        "max_temperature_K": 2415.646430144916,
+        "simulated_ps": 2.5
+      },
+      "equil": {
+        "steps": 500,
+        "seconds": 1277.4513101007324,
+        "mean_temperature_K": 315.17117598016887,
+        "min_temperature_K": 247.65839154491883,
+        "max_temperature_K": 375.06534038424496,
+        "simulated_ps": 1.0
+      }
+    },
+    "initial_state": {
+      "potential_energy_eV": -615.6891961920649,
+      "temperature_K": 0.0,
+      "fmax_eV_per_A": 4.195017820140748,
+      "density_g_cm3": 6.999999999999999,
+      "volume_A3": 1886.9303938476974
+    },
+    "final_state": {
+      "potential_energy_eV": -647.6028485792347,
+      "temperature_K": 283.5421761959715,
+      "fmax_eV_per_A": 1.8531316402553342,
+      "density_g_cm3": 6.999999999999999,
+      "volume_A3": 1886.9303938476974
+    },
+    "wall_seconds": 5739.12131200009,
+    "log": "results/step3_quench_log.csv"
+  },
+  "step4_p0": {
+    "step": "4a",
+    "input_structure": "data/structures/glass_quenched.extxyz",
+    "output_structure": "data/structures/glass_p0.extxyz",
+    "method": "FrechetCellFilter + LBFGS",
+    "max_steps": 500,
+    "fmax_target_eV_per_A": 0.005,
+    "steps_taken": 360,
+    "converged": true,
+    "cap_hit": false,
+    "wall_seconds": 847.5886618001387,
+    "initial_state": {
+      "potential_energy_eV": -647.6028485748162,
+      "fmax_eV_per_A": 1.8531316772017028,
+      "stress_voigt_GPa": [
+        -2.022812009056549,
+        -1.5672735296472426,
+        -2.229043070300864,
+        0.3346439047502531,
+        -0.7884469279588179,
+        0.2878579060372639
+      ],
+      "max_abs_stress_GPa": 2.229043070300864
+    },
+    "final_state": {
+      "potential_energy_eV": -652.5976025847664,
+      "fmax_eV_per_A": 0.004920216999132732,
+      "stress_voigt_GPa": [
+        0.012171987525185663,
+        0.01318273316373474,
+        0.006308255454956005,
+        0.005674890242032225,
+        -0.00918900464734042,
+        -0.0017563602545192605
+      ],
+      "max_abs_stress_GPa": 0.01318273316373474,
+      "pressure_GPa": -0.010554325381292135,
+      "residual_stress_ok": true,
+      "density_g_cm3": 6.9530514299025326,
+      "volume_A3": 1899.6713730792922,
+      "lattice_A": [
+        [
+          12.438017598292857,
+          -0.17747297959028213,
+          0.11078747595504307
+        ],
+        [
+          -0.17795136093259425,
+          12.407280609256405,
+          0.03261972909979566
+        ],
+        [
+          0.10899214673347883,
+          0.03353859820267652,
+          12.313379032544537
+        ]
+      ]
+    }
+  },
+  "non_crystallinity": {
+    "step": "4b",
+    "structure": "data/structures/glass_p0.extxyz",
+    "n_atoms": 108,
+    "density_g_cm3": 6.9530514299025326,
+    "rdf": {
+      "r_range_A": [
+        0.5,
+        6.033814464223011
+      ],
+      "bin_width_A": 0.05,
+      "first_peak_r_A": 2.675,
+      "first_peak_g": 3.332662644219872,
+      "first_peak_fwhm_A": 0.5160091849620688,
+      "second_peak_r_A": 3.0250000000000004,
+      "second_peak_g": 2.549428581463161,
+      "max_g_beyond_5A": 1.4089871793292998,
+      "std_g_beyond_5A": 0.14827172901267927,
+      "sharp_peak_positions_beyond_5A": [],
+      "sharp_peak_criteria": "g >= 1.5 and prominence >= 0.25 beyond 5 A",
+      "no_sharp_crystal_peaks": true,
+      "csv": "results/glass_p0_rdf.csv",
+      "plot": "results/glass_p0_rdf.png"
+    },
+    "nearest_neighbor": {
+      "cutoff_A": 3.625,
+      "mean_coordination": 12.166666666666666,
+      "std_coordination": 1.4819789749665784,
+      "min_coordination": 9,
+      "max_coordination": 15,
+      "mean_nearest_distance_A": 2.5792248144927576,
+      "csv": "results/glass_p0_nearest_neighbor.csv"
+    }
+  },
+  "elastic": {
+    "strain_values": [
+      0.002,
+      0.005
+    ],
+    "results": {
+      "0.002": {
+        "strain": 0.002,
+        "C_fixed_raw_GPa": [
+          [
+            173.50716512877824,
+            83.7696548491593,
+            81.65604080538994,
+            -2.420063989925169,
+            -4.092882633415766,
+            -0.8022490736605457
+          ],
+          [
+            83.76808751065934,
+            173.27035375561195,
+            86.30620180924141,
+            0.07952634076999025,
+            0.6937409851425881,
+            -0.505364101141402
+          ],
+          [
+            81.66396368953059,
+            86.31273484571317,
+            173.7738398774603,
+            3.142810523451444,
+            3.6167450208460483,
+            1.824550731511235
+          ],
+          [
+            -2.4257201400372717,
+            0.07327067706640561,
+            3.13639386645716,
+            44.3586389583962,
+            0.08968247853349169,
+            1.5685658647578768
+          ],
+          [
+            -4.086886819475392,
+            0.7032157914197958,
+            3.6271244547259207,
+            0.08955325145506947,
+            37.928904234734325,
+            -1.4191203495086415
+          ],
+          [
+            -0.7994023280395874,
+            -0.5042949268050491,
+            1.8265232519942811,
+            1.5684980311123333,
+            -1.4190716644695303,
+            40.5334676919525
+          ]
+        ],
+        "C_relaxed_raw_GPa": [
+          [
+            152.48493197416084,
+            88.41406905975624,
+            88.70048324736595,
+            -1.697110827665552,
+            -5.703416485415254,
+            -0.29342698157950803
+          ],
+          [
+            88.18668515483695,
+            147.02330230082833,
+            98.30260737556326,
+            0.37476151022406085,
+            1.4633713254380405,
+            0.08958319691600591
+          ],
+          [
+            86.66931823930877,
+            96.4390171906547,
+            139.49140016772964,
+            3.456717246656717,
+            2.8927457616505263,
+            -0.23611641269422903
+          ],
+          [
+            -1.9124472430955168,
+            0.5290251790931956,
+            4.231001224272652,
+            31.103001107920406,
+            0.9245837926347368,
+            2.52987090950378
+          ],
+          [
+            -5.370310728168792,
+            1.631092656404047,
+            2.470779785086082,
+            0.8106878778519743,
+            22.09130828446449,
+            -1.8670587855099807
+          ],
+          [
+            -0.4560716430442723,
+            -0.3448964835934656,
+            -0.2061762094668586,
+            2.718563545569059,
+            -1.8348815250393211,
+            24.565129436241698
+          ]
+        ],
+        "fixed": {
+          "tensor_symmetric_GPa": [
+            [
+              173.50716512877824,
+              83.76887117990933,
+              81.66000224746026,
+              -2.4228920649812205,
+              -4.089884726445579,
+              -0.8008257008500665
+            ],
+            [
+              83.76887117990933,
+              173.27035375561195,
+              86.30946832747729,
+              0.07639850891819794,
+              0.698478388281192,
+              -0.5048295139732255
+            ],
+            [
+              81.66000224746026,
+              86.30946832747729,
+              173.7738398774603,
+              3.1396021949543016,
+              3.6219347377859847,
+              1.8255369917527582
+            ],
+            [
+              -2.4228920649812205,
+              0.07639850891819794,
+              3.1396021949543016,
+              44.3586389583962,
+              0.08961786499428058,
+              1.5685319479351052
+            ],
+            [
+              -4.089884726445579,
+              0.698478388281192,
+              3.6219347377859847,
+              0.08961786499428058,
+              37.928904234734325,
+              -1.419096006989086
+            ],
+            [
+              -0.8008257008500665,
+              -0.5048295139732255,
+              1.8255369917527582,
+              1.5685319479351052,
+              -1.419096006989086,
+              40.5334676919525
+            ]
+          ],
+          "max_asymmetry_GPa": 0.01037943387987239,
+          "B_Voigt_GPa": 113.78089358572713,
+          "G_Voigt_GPa": 42.485069977483505,
+          "B_Reuss_GPa": 113.76666890522021,
+          "G_Reuss_GPa": 42.00011873587747,
+          "B_GPa": 113.77378124547367,
+          "G_GPa": 42.242594356680485,
+          "B_over_G": 2.693342655160119,
+          "poisson_ratio": 0.33480227090681147,
+          "Youngs_modulus_GPa": 112.77102175258476,
+          "min_eigenvalue_GPa": 36.69557947114703,
+          "max_eigenvalue_GPa": 341.35709466317525,
+          "positive_definite": true
+        },
+        "relaxed": {
+          "tensor_symmetric_GPa": [
+            [
+              152.48493197416084,
+              88.3003771072966,
+              87.68490074333735,
+              -1.8047790353805344,
+              -5.536863606792023,
+              -0.3747493123118901
+            ],
+            [
+              88.3003771072966,
+              147.02330230082833,
+              97.37081228310898,
+              0.4518933446586282,
+              1.547231990921044,
+              -0.12765664333872984
+            ],
+            [
+              87.68490074333735,
+              97.37081228310898,
+              139.49140016772964,
+              3.8438592354646843,
+              2.6817627733683045,
+              -0.22114631108054383
+            ],
+            [
+              -1.8047790353805344,
+              0.4518933446586282,
+              3.8438592354646843,
+              31.103001107920406,
+              0.8676358352433555,
+              2.6242172275364197
+            ],
+            [
+              -5.536863606792023,
+              1.547231990921044,
+              2.6817627733683045,
+              0.8676358352433555,
+              22.09130828446449,
+              -1.850970155274651
+            ],
+            [
+              -0.3747493123118901,
+              -0.12765664333872984,
+              -0.22114631108054383,
+              2.6242172275364197,
+              -1.850970155274651,
+              24.565129436241698
+            ]
+          ],
+          "max_asymmetry_GPa": 2.0311650080571866,
+          "B_Voigt_GPa": 109.52353496780052,
+          "G_Voigt_GPa": 26.594790719657045,
+          "B_Reuss_GPa": 109.40156675177543,
+          "G_Reuss_GPa": 25.372213713019796,
+          "B_GPa": 109.46255085978797,
+          "G_GPa": 25.983502216338422,
+          "B_over_G": 4.212771240320249,
+          "poisson_ratio": 0.3900157284331532,
+          "Youngs_modulus_GPa": 72.2349535209762,
+          "min_eigenvalue_GPa": 20.14619803959911,
+          "max_eigenvalue_GPa": 328.61886160771036,
+          "positive_definite": true
+        },
+        "delta_G_percent": -38.489804871018194,
+        "delta_B_percent": -3.789300433272907,
+        "max_unloading_abs_delta_energy_meV_per_atom": 0.0005325376422307374,
+        "max_unloading_displacement_A": 0.006622686750416116,
+        "wall_seconds": {
+          "fixed": 22.972442499827594,
+          "relaxed": 192.74904559971765,
+          "unload": 128.4579017998185,
+          "total": 344.17938989936374
+        },
+        "boxes": {
+          "fixed": {
+            "m0_plus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "stress_voigt_GPa": [
+                0.3566689859194175,
+                0.1796654580051081,
+                0.16859472909817846,
+                0.0008674292850970427,
+                -0.01725852110864349,
+                -0.0033492476070531543
+              ],
+              "potential_energy_eV": -652.5932194793999,
+              "fmax_eV_per_A": 0.014510960256014779,
+              "wall_seconds": 2.381875699851662
+            },
+            "m0_minus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "stress_voigt_GPa": [
+                -0.33735967459569555,
+                -0.15540689203752922,
+                -0.1580611256599439,
+                0.01057030984524613,
+                -0.0009109738307419201,
+                -0.0001516382948948049
+              ],
+              "potential_energy_eV": -652.5937569178328,
+              "fmax_eV_per_A": 0.01513146849661437,
+              "wall_seconds": 1.8541105999611318
+            },
+            "m1_plus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "stress_voigt_GPa": [
+                0.17868477198416272,
+                0.3572008391004032,
+                0.17782986245538004,
+                0.005783622825847701,
+                -0.007793615699445985,
+                -0.0027447869694856596
+              ],
+              "potential_energy_eV": -652.5932010894503,
+              "fmax_eV_per_A": 0.015902848107589865,
+              "wall_seconds": 1.893702499801293
+            },
+            "m1_minus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "stress_voigt_GPa": [
+                -0.1563938474124745,
+                -0.33588057592204457,
+                -0.1674210769274726,
+                0.005490540117582079,
+                -0.010606478865125168,
+                -0.0007276072622654633
+              ],
+              "potential_energy_eV": -652.5937864266781,
+              "fmax_eV_per_A": 0.01410716245909275,
+              "wall_seconds": 1.8604990001767874
+            },
+            "m2_plus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "stress_voigt_GPa": [
+                0.17448925046427713,
+                0.1847413810925958,
+                0.35147403749347267,
+                0.011918304285447644,
+                -0.001981760930924823,
+                0.0018491202370794968
+              ],
+              "potential_energy_eV": -652.593351119299,
+              "fmax_eV_per_A": 0.014317981701727553,
+              "wall_seconds": 1.855706000002101
+            },
+            "m2_minus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "stress_voigt_GPa": [
+                -0.1521349127572826,
+                -0.1604834261443699,
+                -0.34362132201636847,
+                -0.0006272711803809952,
+                -0.016490258749828506,
+                -0.005456972770897628
+              ],
+              "potential_energy_eV": -652.5936126250673,
+              "fmax_eV_per_A": 0.013218332253430144,
+              "wall_seconds": 1.8483859999105334
+            },
+            "m3_plus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "stress_voigt_GPa": [
+                0.007092688823860696,
+                0.012960866034111453,
+                0.01225368543739801,
+                0.09436895167389084,
+                -0.008992405650606406,
+                0.0013922318971901436
+              ],
+              "potential_energy_eV": -652.5964164248268,
+              "fmax_eV_per_A": 0.012625789605063695,
+              "wall_seconds": 1.9099059000145644
+            },
+            "m3_minus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "stress_voigt_GPa": [
+                0.01677294478356137,
+                0.012642760671031492,
+                -0.0003175566564077656,
+                -0.08306560415969398,
+                -0.009350618656426684,
+                -0.0048817602272591895
+              ],
+              "potential_energy_eV": -652.5966851531063,
+              "fmax_eV_per_A": 0.013588608772651384,
+              "wall_seconds": 1.8703418001532555
+            },
+            "m4_plus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "stress_voigt_GPa": [
+                0.0036677274599389415,
+                0.014338587406153432,
+                0.013244834538689675,
+                0.005834968723386605,
+                0.06665546688211467,
+                -0.0046001795761226455
+              ],
+              "potential_energy_eV": -652.5969212737186,
+              "fmax_eV_per_A": 0.011686454406136342,
+              "wall_seconds": 1.9277691999450326
+            },
+            "m4_minus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "stress_voigt_GPa": [
+                0.020039257993602008,
+                0.01156362346558308,
+                -0.001222145544694519,
+                0.0054762388092526385,
+                -0.08506015005682263,
+                0.0010761070817554758
+              ],
+              "potential_energy_eV": -652.5964852664629,
+              "fmax_eV_per_A": 0.011055939620234522,
+              "wall_seconds": 1.8736475999467075
+            },
+            "m5_plus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "stress_voigt_GPa": [
+                0.010224424868034676,
+                0.011858328791874598,
+                0.009724823065728048,
+                0.00882572305803047,
+                -0.012023280812783328,
+                0.07929338847502168
+              ],
+              "potential_energy_eV": -652.5966833134717,
+              "fmax_eV_per_A": 0.011640628920760733,
+              "wall_seconds": 1.8431854001246393
+            },
+            "m5_minus": {
+              "kind": "fixed",
+              "strain": 0.002,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "stress_voigt_GPa": [
+                0.013433421162676859,
+                0.013879785196440207,
+                0.0024266201396831075,
+                0.0025514595989989627,
+                -0.006346799414748762,
+                -0.08284048229278834
+              ],
+              "potential_energy_eV": -652.5965997638251,
+              "fmax_eV_per_A": 0.01202343301519847,
+              "wall_seconds": 1.8533127999398857
+            }
+          },
+          "relaxed": {
+            "m0_plus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 8,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004734684189530068,
+              "stress_voigt_GPa": [
+                0.3122687371909583,
+                0.1880759700712559,
+                0.18098116269396905,
+                0.0011344091583388785,
+                -0.020324947940999438,
+                -0.0020224921660563174
+              ],
+              "potential_energy_eV": -652.5938309400498,
+              "wall_seconds": 17.144384699873626,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m0_plus.extxyz"
+            },
+            "m0_minus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004277128104527108,
+              "stress_voigt_GPa": [
+                -0.2976709907056851,
+                -0.1646707705480919,
+                -0.16569611026326603,
+                0.008784198130720946,
+                0.0011562949716757312,
+                -0.00019820559387922823
+              ],
+              "potential_energy_eV": -652.5942464288476,
+              "wall_seconds": 9.388376000104472,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m0_minus.extxyz"
+            },
+            "m1_plus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 12,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0049389892142614675,
+              "stress_voigt_GPa": [
+                0.18818277917721432,
+                0.29821850512825143,
+                0.2029761070042853,
+                0.00653260472806899,
+                -0.005358438219267491,
+                -0.0019120675551418137
+              ],
+              "potential_energy_eV": -652.5939746441103,
+              "wall_seconds": 24.65112080005929,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m1_plus.extxyz"
+            },
+            "m1_minus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004675715507267681,
+              "stress_voigt_GPa": [
+                -0.1654734970618106,
+                -0.2898747040750619,
+                -0.18277996175833353,
+                0.004416504011696207,
+                -0.01188280884488368,
+                -0.0005324816207679514
+              ],
+              "potential_energy_eV": -652.5943453163286,
+              "wall_seconds": 9.473188099917024,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m1_minus.extxyz"
+            },
+            "m2_plus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 12,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004501132743133845,
+              "stress_voigt_GPa": [
+                0.1871234198454415,
+                0.20686112499279236,
+                0.28628043616293425,
+                0.013589752249294778,
+                -0.004316438844750065,
+                -0.0019318631203988107
+              ],
+              "potential_energy_eV": -652.5941624450255,
+              "wall_seconds": 24.32721249992028,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m2_plus.extxyz"
+            },
+            "m2_minus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 13,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0047465822029082476,
+              "stress_voigt_GPa": [
+                -0.16767851314402232,
+                -0.1863493045094607,
+                -0.2716851645079844,
+                -0.0033342526477958307,
+                -0.014199557985094395,
+                -0.0011071582825313763
+              ],
+              "potential_energy_eV": -652.594553036737,
+              "wall_seconds": 26.513796699931845,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m2_minus.extxyz"
+            },
+            "m3_plus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004736585275559641,
+              "stress_voigt_GPa": [
+                0.008540467652478559,
+                0.013528176000404677,
+                0.01375714679601063,
+                0.06749261780714097,
+                -0.00737438046349498,
+                0.00448111427352258
+              ],
+              "potential_energy_eV": -652.5967649370812,
+              "wall_seconds": 9.293822800042108,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m3_plus.extxyz"
+            },
+            "m3_minus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004889286838338674,
+              "stress_voigt_GPa": [
+                0.015328910963140766,
+                0.012029129959508434,
+                -6.972219061623704e-05,
+                -0.056919386624540665,
+                -0.010617131974902877,
+                -0.006393139908753656
+              ],
+              "potential_energy_eV": -652.5970157359766,
+              "wall_seconds": 9.263016300043091,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m3_minus.extxyz"
+            },
+            "m4_plus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 12,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004077778103533623,
+              "stress_voigt_GPa": [
+                -0.0006024902394353958,
+                0.015590448869812281,
+                0.013210694957892998,
+                0.007291476267049814,
+                0.031300907490619784,
+                -0.004274849247850238
+              ],
+              "potential_energy_eV": -652.5974067528662,
+              "wall_seconds": 24.61508769984357,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m4_plus.extxyz"
+            },
+            "m4_minus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004893656771750087,
+              "stress_voigt_GPa": [
+                0.022211175702225618,
+                0.00973696356806012,
+                0.0016397119112908913,
+                0.0035931410965108672,
+                -0.05706432564723818,
+                0.0030646768523070454
+              ],
+              "potential_energy_eV": -652.59684572258,
+              "wall_seconds": 9.553986399900168,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m4_minus.extxyz"
+            },
+            "m5_plus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "plus",
+              "signed_strain": 0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 5,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004805201439025872,
+              "stress_voigt_GPa": [
+                0.011205449565070873,
+                0.012371305834814543,
+                0.007107126937431352,
+                0.010726618704699431,
+                -0.012978971284027077,
+                0.04851189901039998
+              ],
+              "potential_energy_eV": -652.5970723790085,
+              "wall_seconds": 11.331394900102168,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m5_plus.extxyz"
+            },
+            "m5_minus": {
+              "kind": "relaxed",
+              "strain": 0.002,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "minus",
+              "signed_strain": -0.002,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 8,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004912247322809528,
+              "stress_voigt_GPa": [
+                0.012379157491388905,
+                0.01201297304715052,
+                0.008051592588208268,
+                0.0006071350666843113,
+                -0.005510736141987153,
+                -0.04974861873456681
+              ],
+              "potential_energy_eV": -652.5970722638197,
+              "wall_seconds": 17.193658699980006,
+              "structure": "data/structures/elastic/eps_0.002_relaxed_m5_minus.extxyz"
+            }
+          },
+          "unload": {
+            "m0_plus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0035632125154467947,
+              "potential_energy_eV": -652.5976247314807,
+              "delta_energy_meV_per_atom": -0.00020506173983550173,
+              "abs_delta_energy_meV_per_atom": 0.00020506173983550173,
+              "max_displacement_A": 0.003663693379034173,
+              "rms_displacement_A": 0.0014354508608460969,
+              "stress_voigt_GPa": [
+                0.004810294481199966,
+                0.012366995111913099,
+                0.011787444786817607,
+                0.003935206217431403,
+                -0.010228941698970324,
+                -0.0020328724896929895
+              ],
+              "wall_seconds": 9.43103630002588,
+              "structure": "data/structures/elastic/eps_0.002_unload_m0_plus.extxyz"
+            },
+            "m0_minus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0034731614900294456,
+              "potential_energy_eV": -652.597638897222,
+              "delta_energy_meV_per_atom": -0.00033622601197041355,
+              "abs_delta_energy_meV_per_atom": 0.00033622601197041355,
+              "max_displacement_A": 0.0023632750876783266,
+              "rms_displacement_A": 0.0007953124002934963,
+              "stress_voigt_GPa": [
+                0.017170949523776735,
+                0.01173686270437455,
+                0.005225367371565126,
+                0.005919890908855731,
+                -0.008399101286460172,
+                -0.0010947237102700352
+              ],
+              "wall_seconds": 9.473794599995017,
+              "structure": "data/structures/elastic/eps_0.002_unload_m0_minus.extxyz"
+            },
+            "m1_plus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0047280758773314314,
+              "potential_energy_eV": -652.597601730152,
+              "delta_energy_meV_per_atom": 7.913526031997106e-06,
+              "abs_delta_energy_meV_per_atom": 7.913526031997106e-06,
+              "max_displacement_A": 0.006622686750416116,
+              "rms_displacement_A": 0.0020791820933232738,
+              "stress_voigt_GPa": [
+                0.011718046659956939,
+                0.0033512297341043054,
+                0.01500284925891411,
+                0.006273516456921339,
+                -0.008810179819516071,
+                -0.0024412740004301995
+              ],
+              "wall_seconds": 9.474352999823168,
+              "structure": "data/structures/elastic/eps_0.002_unload_m1_plus.extxyz"
+            },
+            "m1_minus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.003680488518889813,
+              "potential_energy_eV": -652.5976300480933,
+              "delta_energy_meV_per_atom": -0.00025428963428769045,
+              "abs_delta_energy_meV_per_atom": 0.00025428963428769045,
+              "max_displacement_A": 0.0021912023259779857,
+              "rms_displacement_A": 0.0007802874477576522,
+              "stress_voigt_GPa": [
+                0.011081997659607424,
+                0.018189275214112996,
+                0.0040169317007990235,
+                0.005215389340726007,
+                -0.00973444118685283,
+                -0.001290149623393417
+              ],
+              "wall_seconds": 9.406010400038213,
+              "structure": "data/structures/elastic/eps_0.002_unload_m1_minus.extxyz"
+            },
+            "m2_plus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 8,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.003993021367018307,
+              "potential_energy_eV": -652.5976169197146,
+              "delta_energy_meV_per_atom": -0.00013273057254115916,
+              "abs_delta_energy_meV_per_atom": 0.00013273057254115916,
+              "max_displacement_A": 0.004716545068856264,
+              "rms_displacement_A": 0.0017665257954041333,
+              "stress_voigt_GPa": [
+                0.015423806267252196,
+                0.014089354649973315,
+                -0.0033685746557490866,
+                0.006328728690954958,
+                -0.010344516876980096,
+                -0.0010276754947903658
+              ],
+              "wall_seconds": 16.97191059985198,
+              "structure": "data/structures/elastic/eps_0.002_unload_m2_plus.extxyz"
+            },
+            "m2_minus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 7,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004780231075406737,
+              "potential_energy_eV": -652.5976041938482,
+              "delta_energy_meV_per_atom": -1.4898475868634437e-05,
+              "abs_delta_energy_meV_per_atom": 1.4898475868634437e-05,
+              "max_displacement_A": 0.006516132290791228,
+              "rms_displacement_A": 0.002305153827117379,
+              "stress_voigt_GPa": [
+                0.006568726495065562,
+                0.00734560500005536,
+                0.022187962869868568,
+                0.003767854103177593,
+                -0.009068659556912054,
+                -0.0019637847007380263
+              ],
+              "wall_seconds": 14.892911900067702,
+              "structure": "data/structures/elastic/eps_0.002_unload_m2_minus.extxyz"
+            },
+            "m3_plus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 3,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.00491059771049595,
+              "potential_energy_eV": -652.5976101606258,
+              "delta_energy_meV_per_atom": -7.0146416806825e-05,
+              "abs_delta_energy_meV_per_atom": 7.0146416806825e-05,
+              "max_displacement_A": 0.0021386514814934277,
+              "rms_displacement_A": 0.0009066871541271635,
+              "stress_voigt_GPa": [
+                0.011489130360323948,
+                0.013383873159621078,
+                0.007906696808761264,
+                -0.002160027252245302,
+                -0.008686626098758156,
+                -0.0009378442938164572
+              ],
+              "wall_seconds": 7.571375100174919,
+              "structure": "data/structures/elastic/eps_0.002_unload_m3_plus.extxyz"
+            },
+            "m3_minus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 3,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004773127678174887,
+              "potential_energy_eV": -652.5976076569273,
+              "delta_energy_meV_per_atom": -4.696402318889644e-05,
+              "abs_delta_energy_meV_per_atom": 4.696402318889644e-05,
+              "max_displacement_A": 0.002035421556831588,
+              "rms_displacement_A": 0.0008666306950026515,
+              "stress_voigt_GPa": [
+                0.012395186243507885,
+                0.011960735566027727,
+                0.0069604984367562656,
+                0.013147777617478632,
+                -0.009683589902062136,
+                -0.0011936864482255916
+              ],
+              "wall_seconds": 7.535602699965239,
+              "structure": "data/structures/elastic/eps_0.002_unload_m3_minus.extxyz"
+            },
+            "m4_plus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 7,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.003946957623431868,
+              "potential_energy_eV": -652.5976600988781,
+              "delta_energy_meV_per_atom": -0.0005325376422307374,
+              "abs_delta_energy_meV_per_atom": 0.0005325376422307374,
+              "max_displacement_A": 0.005554411109172832,
+              "rms_displacement_A": 0.0016597906110713933,
+              "stress_voigt_GPa": [
+                0.0113308362976709,
+                0.011263970962914734,
+                0.007689086820532783,
+                0.004643970072040942,
+                -0.014973845811468683,
+                -0.000823189144572987
+              ],
+              "wall_seconds": 15.151754199992865,
+              "structure": "data/structures/elastic/eps_0.002_unload_m4_plus.extxyz"
+            },
+            "m4_minus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.003979490264814697,
+              "potential_energy_eV": -652.5976431167228,
+              "delta_energy_meV_per_atom": -0.0003752954632495352,
+              "abs_delta_energy_meV_per_atom": 0.0003752954632495352,
+              "max_displacement_A": 0.001966991170088123,
+              "rms_displacement_A": 0.0008307516188339896,
+              "stress_voigt_GPa": [
+                0.012471087127350395,
+                0.011813433340105933,
+                0.007618856514967015,
+                0.005324076149905758,
+                -0.004839593158659046,
+                -0.001633878904948907
+              ],
+              "wall_seconds": 9.51556869992055,
+              "structure": "data/structures/elastic/eps_0.002_unload_m4_minus.extxyz"
+            },
+            "m5_plus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0043344862986377745,
+              "potential_energy_eV": -652.5976409979613,
+              "delta_energy_meV_per_atom": -0.0003556773014713178,
+              "abs_delta_energy_meV_per_atom": 0.0003556773014713178,
+              "max_displacement_A": 0.002444645121026785,
+              "rms_displacement_A": 0.0010453909387454464,
+              "stress_voigt_GPa": [
+                0.011319397061992578,
+                0.012328091285407653,
+                0.006873730258673238,
+                0.005163798009365951,
+                -0.008647327859833279,
+                -0.007497740238198463
+              ],
+              "wall_seconds": 9.496589299989864,
+              "structure": "data/structures/elastic/eps_0.002_unload_m5_plus.extxyz"
+            },
+            "m5_minus": {
+              "kind": "unload",
+              "strain": 0.002,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 4,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.00403831232895486,
+              "potential_energy_eV": -652.5976324033176,
+              "delta_energy_meV_per_atom": -0.0002760972666625026,
+              "abs_delta_energy_meV_per_atom": 0.0002760972666625026,
+              "max_displacement_A": 0.0038174408717714897,
+              "rms_displacement_A": 0.0012621469784498953,
+              "stress_voigt_GPa": [
+                0.01230317786734444,
+                0.012402192241282858,
+                0.008260208479641023,
+                0.005657666422065487,
+                -0.010111723042290828,
+                0.004919771891252774
+              ],
+              "wall_seconds": 9.536994999973103,
+              "structure": "data/structures/elastic/eps_0.002_unload_m5_minus.extxyz"
+            }
+          }
+        }
+      },
+      "0.005": {
+        "strain": 0.005,
+        "C_fixed_raw_GPa": [
+          [
+            173.52233694557984,
+            83.7831982503488,
+            81.66953395392626,
+            -2.4198796595979144,
+            -4.096079833602655,
+            -0.8019819494614957
+          ],
+          [
+            83.77756075232587,
+            173.29187923479313,
+            86.3168131417245,
+            0.07745719515333989,
+            0.6936267303210691,
+            -0.5040567030197683
+          ],
+          [
+            81.68001787569436,
+            86.32420133630087,
+            173.8143661262248,
+            3.1420452786563953,
+            3.618204871246072,
+            1.82404863181117
+          ],
+          [
+            -2.424183556145675,
+            0.07018546092143335,
+            3.1346347988276992,
+            44.35690625076288,
+            0.09003267745597036,
+            1.5682449365816902
+          ],
+          [
+            -4.094762705685405,
+            0.7032890089052392,
+            3.6359029770339397,
+            0.0894899027930638,
+            37.93133743586306,
+            -1.4188005415096774
+          ],
+          [
+            -0.7969800178634285,
+            -0.5050011441482317,
+            1.827121253617198,
+            1.5679265570929808,
+            -1.418535131024039,
+            40.53465919190868
+          ]
+        ],
+        "C_relaxed_raw_GPa": [
+          [
+            147.5945856155667,
+            88.80962223975031,
+            90.28614410080874,
+            -4.318116126716032,
+            -5.409876329801405,
+            -1.3167554426605899
+          ],
+          [
+            89.0117238381781,
+            143.95230376156744,
+            99.44489263104494,
+            2.3359210378728283,
+            1.7057774152114284,
+            -1.3029740853201823
+          ],
+          [
+            89.80734346746164,
+            99.3391300037675,
+            136.05814189630277,
+            4.164363448445264,
+            2.3679569646839487,
+            0.4076232476348182
+          ],
+          [
+            -3.39056976554689,
+            1.5640732147609901,
+            4.110377885006071,
+            23.268566480355418,
+            0.5022366999981568,
+            2.755195112938971
+          ],
+          [
+            -5.246975786843022,
+            1.8808036930846375,
+            2.5517101194408798,
+            -0.44158715166838786,
+            20.687953467462865,
+            -1.5583759336997356
+          ],
+          [
+            -1.2252018528485786,
+            -1.074878010416042,
+            0.9705307534132996,
+            3.2373601769580094,
+            -1.5209005071631294,
+            20.44846564276042
+          ]
+        ],
+        "fixed": {
+          "tensor_symmetric_GPa": [
+            [
+              173.52233694557984,
+              83.78037950133734,
+              81.67477591481031,
+              -2.4220316078717947,
+              -4.09542126964403,
+              -0.7994809836624621
+            ],
+            [
+              83.78037950133734,
+              173.29187923479313,
+              86.32050723901268,
+              0.07382132803738661,
+              0.6984578696131541,
+              -0.504528923584
+            ],
+            [
+              81.67477591481031,
+              86.32050723901268,
+              173.8143661262248,
+              3.1383400387420473,
+              3.627053924140006,
+              1.825584942714184
+            ],
+            [
+              -2.4220316078717947,
+              0.07382132803738661,
+              3.1383400387420473,
+              44.35690625076288,
+              0.08976129012451708,
+              1.5680857468373355
+            ],
+            [
+              -4.09542126964403,
+              0.6984578696131541,
+              3.627053924140006,
+              0.08976129012451708,
+              37.93133743586306,
+              -1.418667836266858
+            ],
+            [
+              -0.7994809836624621,
+              -0.504528923584,
+              1.825584942714184,
+              1.5680857468373355,
+              -1.418667836266858,
+              40.53465919190868
+            ]
+          ],
+          "max_asymmetry_GPa": 0.01769810578786757,
+          "B_Voigt_GPa": 113.79776751299093,
+          "G_Voigt_GPa": 42.48810855246942,
+          "B_Reuss_GPa": 113.78352051649725,
+          "G_Reuss_GPa": 42.00277562486631,
+          "B_GPa": 113.79064401474409,
+          "G_GPa": 42.245442088667865,
+          "B_over_G": 2.693560260913162,
+          "poisson_ratio": 0.33481414710104196,
+          "Youngs_modulus_GPa": 112.7796275009833,
+          "min_eigenvalue_GPa": 36.696909923265025,
+          "max_eigenvalue_GPa": 341.4077535430185,
+          "positive_definite": true
+        },
+        "relaxed": {
+          "tensor_symmetric_GPa": [
+            [
+              147.5945856155667,
+              88.9106730389642,
+              90.04674378413519,
+              -3.854342946131461,
+              -5.328426058322213,
+              -1.2709786477545841
+            ],
+            [
+              88.9106730389642,
+              143.95230376156744,
+              99.39201131740622,
+              1.9499971263169091,
+              1.793290554148033,
+              -1.188926047868112
+            ],
+            [
+              90.04674378413519,
+              99.39201131740622,
+              136.05814189630277,
+              4.137370666725667,
+              2.4598335420624142,
+              0.689077000524059
+            ],
+            [
+              -3.854342946131461,
+              1.9499971263169091,
+              4.137370666725667,
+              23.268566480355418,
+              0.030324774164884466,
+              2.9962776449484902
+            ],
+            [
+              -5.328426058322213,
+              1.793290554148033,
+              2.4598335420624142,
+              0.030324774164884466,
+              20.687953467462865,
+              -1.5396382204314325
+            ],
+            [
+              -1.2709786477545841,
+              -1.188926047868112,
+              0.689077000524059,
+              2.9962776449484902,
+              -1.5396382204314325,
+              20.44846564276042
+            ]
+          ],
+          "max_asymmetry_GPa": 0.9438238516665447,
+          "B_Voigt_GPa": 109.3670986171609,
+          "G_Voigt_GPa": 22.831370660311162,
+          "B_Reuss_GPa": 109.24532038747911,
+          "G_Reuss_GPa": 21.615956502585064,
+          "B_GPa": 109.30620950232,
+          "G_GPa": 22.223663581448115,
+          "B_over_G": 4.918460410531354,
+          "poisson_ratio": 0.40479443321929465,
+          "Youngs_modulus_GPa": 62.43935776991337,
+          "min_eigenvalue_GPa": 17.838239943501634,
+          "max_eigenvalue_GPa": 328.1425098565528,
+          "positive_definite": true
+        },
+        "delta_G_percent": -47.39393770621824,
+        "delta_B_percent": -3.9409518693320953,
+        "max_unloading_abs_delta_energy_meV_per_atom": 0.0005087386291001572,
+        "max_unloading_displacement_A": 0.02073000602094301,
+        "wall_seconds": {
+          "fixed": 30.216973399743438,
+          "relaxed": 798.2349576004781,
+          "unload": 652.8260341992136,
+          "total": 1481.2779651994351
+        },
+        "boxes": {
+          "fixed": {
+            "m0_plus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "stress_voigt_GPa": [
+                0.864080129017456,
+                0.4254900014902292,
+                0.4082067497902447,
+                -0.006171944812801968,
+                -0.02902582733510772,
+                -0.005716998698329344
+              ],
+              "potential_energy_eV": -652.5714749252894,
+              "fmax_eV_per_A": 0.03612942513123278,
+              "wall_seconds": 1.9270541998557746
+            },
+            "m0_minus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "stress_voigt_GPa": [
+                -0.8711432404383423,
+                -0.4122856060330296,
+                -0.4085934289666989,
+                0.018069890748654786,
+                0.011921799721746333,
+                0.0022528014803049412
+              ],
+              "potential_energy_eV": -652.5722970904261,
+              "fmax_eV_per_A": 0.03766600886628949,
+              "wall_seconds": 1.7563129998743534
+            },
+            "m1_plus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "stress_voigt_GPa": [
+                0.42467732841935923,
+                0.8639050393621815,
+                0.4310371992353195,
+                0.005793431181509451,
+                -0.0057425575744951265,
+                -0.004162703184666615
+              ],
+              "potential_energy_eV": -652.5714505798996,
+              "fmax_eV_per_A": 0.03590978023628962,
+              "wall_seconds": 2.7530600000172853
+            },
+            "m1_minus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "stress_voigt_GPa": [
+                -0.41315465408412894,
+                -0.8690137529857499,
+                -0.4322048141276893,
+                0.005091576572295117,
+                -0.012775447663547518,
+                0.0008873082568157026
+              ],
+              "potential_energy_eV": -652.5723910959498,
+              "fmax_eV_per_A": 0.035264542784247316,
+              "wall_seconds": 2.710232000099495
+            },
+            "m2_plus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "stress_voigt_GPa": [
+                0.4143030334695864,
+                0.4381802147140483,
+                0.8604894087435847,
+                0.021160741472070282,
+                0.00867710236427765,
+                0.007080599861736032
+              ],
+              "potential_energy_eV": -652.5717652511088,
+              "fmax_eV_per_A": 0.03442964216525236,
+              "wall_seconds": 2.6031150999478996
+            },
+            "m2_minus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "stress_voigt_GPa": [
+                -0.40239230606967624,
+                -0.4249879167031967,
+                -0.8776542525186635,
+                -0.01018560651620671,
+                -0.02768192740606175,
+                -0.011190612674435947
+              ],
+              "potential_energy_eV": -652.5719248814028,
+              "fmax_eV_per_A": 0.03412047433142065,
+              "wall_seconds": 2.614575000014156
+            },
+            "m3_plus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "stress_voigt_GPa": [
+                -0.0014222400407645794,
+                0.011190144270453282,
+                0.019892669369992795,
+                0.22731438809544857,
+                -0.008632269888335454,
+                0.006155003555530252
+              ],
+              "potential_energy_eV": -652.5906957736155,
+              "fmax_eV_per_A": 0.0288482949664317,
+              "wall_seconds": 2.6570892001036555
+            },
+            "m3_minus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "stress_voigt_GPa": [
+                0.02277655655521456,
+                0.010415572318919883,
+                -0.011527783416571163,
+                -0.21625467441218027,
+                -0.009527168916266092,
+                -0.009524262015399555
+              ],
+              "potential_energy_eV": -652.5913620928312,
+              "fmax_eV_per_A": 0.029076407548018515,
+              "wall_seconds": 2.728396999882534
+            },
+            "m4_plus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "stress_voigt_GPa": [
+                -0.010288122143317237,
+                0.01520372847872642,
+                0.022548138658754078,
+                0.006004504399994956,
+                0.18037947119017206,
+                -0.008884339003002804
+              ],
+              "potential_energy_eV": -652.5925280026596,
+              "fmax_eV_per_A": 0.027919497175143276,
+              "wall_seconds": 2.7007497001904994
+            },
+            "m4_minus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "stress_voigt_GPa": [
+                0.030672676192709313,
+                0.008267461175515727,
+                -0.013633910053706644,
+                0.005104177625435253,
+                -0.19893390316845846,
+                0.005301012307237588
+              ],
+              "potential_energy_eV": -652.5914351771883,
+              "fmax_eV_per_A": 0.027212846461040465,
+              "wall_seconds": 2.633119799895212
+            },
+            "m5_plus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "stress_voigt_GPa": [
+                0.0060247547753972215,
+                0.008706092429765366,
+                0.013975989579201693,
+                0.01360224731511973,
+                -0.0162597705933574,
+                0.20080706755205552
+              ],
+              "potential_energy_eV": -652.5917020302439,
+              "fmax_eV_per_A": 0.028400424074726323,
+              "wall_seconds": 2.5637196998577565
+            },
+            "m5_minus": {
+              "kind": "fixed",
+              "strain": 0.005,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "stress_voigt_GPa": [
+                0.014044574270012178,
+                0.01374665945996305,
+                -0.004264496738910007,
+                -0.0020802020506971715,
+                -0.0020717651782606265,
+                -0.20453952436703127
+              ],
+              "potential_energy_eV": -652.5914897835085,
+              "fmax_eV_per_A": 0.02909146024442344,
+              "wall_seconds": 2.569548700004816
+            }
+          },
+          "relaxed": {
+            "m0_plus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 21,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0047941051298382885,
+              "stress_voigt_GPa": [
+                0.735564001267281,
+                0.44915280330442237,
+                0.45153669665339247,
+                -0.011467135659162445,
+                -0.03577931890557904,
+                -0.007197466610260327
+              ],
+              "potential_energy_eV": -652.5753757961918,
+              "wall_seconds": 41.421148400055245,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m0_plus.extxyz"
+            },
+            "m0_minus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 22,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004353692817813141,
+              "stress_voigt_GPa": [
+                -0.7403818548883861,
+                -0.44096443507735866,
+                -0.4465367380212239,
+                0.022438561996306453,
+                0.01669043896285118,
+                0.005054551918225458
+              ],
+              "potential_energy_eV": -652.5762014041652,
+              "wall_seconds": 45.59023039997555,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m0_minus.extxyz"
+            },
+            "m1_plus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 39,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004114598245759731,
+              "stress_voigt_GPa": [
+                0.44983344180859747,
+                0.7082950781298407,
+                0.5043427334141403,
+                0.015984869624420056,
+                -6.182922458238223e-05,
+                -0.008577134088883108
+              ],
+              "potential_energy_eV": -652.5763211882629,
+              "wall_seconds": 106.18902260018513,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m1_plus.extxyz"
+            },
+            "m1_minus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 17,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004176634216318139,
+              "stress_voigt_GPa": [
+                -0.4382627805889057,
+                -0.7312279594858336,
+                -0.4890485666235347,
+                0.0003441374768101562,
+                -0.01886986615542876,
+                0.0021716460152773134
+              ],
+              "potential_energy_eV": -652.576528360219,
+              "wall_seconds": 47.681956300046295,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m1_minus.extxyz"
+            },
+            "m2_plus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 27,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004655175983716813,
+              "stress_voigt_GPa": [
+                0.4531957606572885,
+                0.4964397926714547,
+                0.68593185862422,
+                0.02490394981039254,
+                0.0027178286674455743,
+                0.0019071121793442652
+              ],
+              "potential_energy_eV": -652.5770332754661,
+              "wall_seconds": 71.25113079999574,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m2_plus.extxyz"
+            },
+            "m2_minus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 38,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004148429338285964,
+              "stress_voigt_GPa": [
+                -0.4496656803507989,
+                -0.4980091336389947,
+                -0.6746495603388079,
+                -0.01619982903966817,
+                -0.022799272526963225,
+                -0.0077981953547887305
+              ],
+              "potential_energy_eV": -652.5780512429021,
+              "wall_seconds": 103.76398260006681,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m2_minus.extxyz"
+            },
+            "m3_plus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 27,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0048888658795552264,
+              "stress_voigt_GPa": [
+                -0.011757187525580727,
+                0.01836355959422048,
+                0.029816133155019832,
+                0.12326242147229996,
+                -0.01153383480528785,
+                0.01338254167053725
+              ],
+              "potential_energy_eV": -652.5939230511684,
+              "wall_seconds": 57.5074247000739,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m3_plus.extxyz"
+            },
+            "m3_minus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 35,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004595110348303664,
+              "stress_voigt_GPa": [
+                0.0314239737415796,
+                -0.0049956507845078015,
+                -0.011827501329432808,
+                -0.10942324333125424,
+                -0.007117963288603971,
+                -0.018991060099042844
+              ],
+              "potential_energy_eV": -652.5946834022842,
+              "wall_seconds": 95.28410260006785,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m3_minus.extxyz"
+            },
+            "m4_plus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 21,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004218103626298681,
+              "stress_voigt_GPa": [
+                -0.016298525584490124,
+                0.017866684592036754,
+                0.019529788235139976,
+                0.007378674723791208,
+                0.09100512940642151,
+                -0.00894918287842943
+              ],
+              "potential_energy_eV": -652.5952596209305,
+              "wall_seconds": 54.631363600026816,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m4_plus.extxyz"
+            },
+            "m4_minus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 16,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004834039834849383,
+              "stress_voigt_GPa": [
+                0.03780023771352393,
+                0.0008089104399224691,
+                -0.00414978141169951,
+                0.0023563077238096396,
+                -0.11587440526820714,
+                0.006259822193201864
+              ],
+              "potential_energy_eV": -652.5940067758331,
+              "wall_seconds": 45.02144609997049,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m4_minus.extxyz"
+            },
+            "m5_plus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "plus",
+              "signed_strain": 0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 23,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004362816479548535,
+              "stress_voigt_GPa": [
+                0.0035666833264656438,
+                0.002309269422113441,
+                0.009367338748928868,
+                0.018866201180104136,
+                -0.017660753566160967,
+                0.10047163406955459
+              ],
+              "potential_energy_eV": -652.5947730164567,
+              "wall_seconds": 63.65901089995168,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m5_plus.extxyz"
+            },
+            "m5_minus": {
+              "kind": "relaxed",
+              "strain": 0.005,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "minus",
+              "signed_strain": -0.005,
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 24,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0043870084135273855,
+              "stress_voigt_GPa": [
+                0.01673423775307154,
+                0.015339010275315264,
+                0.005291106272580686,
+                -0.008685749949285579,
+                -0.0020769942291636104,
+                -0.10401302235804964
+              ],
+              "potential_energy_eV": -652.5945835381882,
+              "wall_seconds": 66.23413860006258,
+              "structure": "data/structures/elastic/eps_0.005_relaxed_m5_minus.extxyz"
+            }
+          },
+          "unload": {
+            "m0_plus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 17,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004903025345493488,
+              "potential_energy_eV": -652.5976054661475,
+              "delta_energy_meV_per_atom": -2.6679024948087453e-05,
+              "abs_delta_energy_meV_per_atom": 2.6679024948087453e-05,
+              "max_displacement_A": 0.009341212397272943,
+              "rms_displacement_A": 0.0027528415310407867,
+              "stress_voigt_GPa": [
+                0.004074450879850898,
+                0.012077077385545842,
+                0.014129452520552503,
+                0.002141254086004926,
+                -0.008279127206806038,
+                -0.0050830266767956335
+              ],
+              "wall_seconds": 33.128837399883196,
+              "structure": "data/structures/elastic/eps_0.005_unload_m0_plus.extxyz"
+            },
+            "m0_minus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "xx",
+              "mode_index": 0,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 17,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004938073421368331,
+              "potential_energy_eV": -652.5976183112907,
+              "delta_energy_meV_per_atom": -0.00014561553661628245,
+              "abs_delta_energy_meV_per_atom": 0.00014561553661628245,
+              "max_displacement_A": 0.007841654096248398,
+              "rms_displacement_A": 0.003005708376810161,
+              "stress_voigt_GPa": [
+                0.018385623459564272,
+                0.007638334442095575,
+                0.004286158884043837,
+                0.008422280849915904,
+                -0.011950781673461646,
+                0.001713210672460487
+              ],
+              "wall_seconds": 49.22979939985089,
+              "structure": "data/structures/elastic/eps_0.005_unload_m0_minus.extxyz"
+            },
+            "m1_plus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 20,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004903234222362371,
+              "potential_energy_eV": -652.5975496934004,
+              "delta_energy_meV_per_atom": 0.0004897352994248649,
+              "abs_delta_energy_meV_per_atom": 0.0004897352994248649,
+              "max_displacement_A": 0.02073000602094301,
+              "rms_displacement_A": 0.007024824141265497,
+              "stress_voigt_GPa": [
+                0.010820724388004169,
+                0.0013732813329578068,
+                0.018103307223421333,
+                0.013410580222295234,
+                -0.006997431406759882,
+                -0.004762396324690977
+              ],
+              "wall_seconds": 53.58950119977817,
+              "structure": "data/structures/elastic/eps_0.005_unload_m1_plus.extxyz"
+            },
+            "m1_minus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "yy",
+              "mode_index": 1,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 17,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0035697455676914863,
+              "potential_energy_eV": -652.5976205307157,
+              "delta_energy_meV_per_atom": -0.00016616576835480778,
+              "abs_delta_energy_meV_per_atom": 0.00016616576835480778,
+              "max_displacement_A": 0.004421284932604796,
+              "rms_displacement_A": 0.0017383264643315499,
+              "stress_voigt_GPa": [
+                0.009327831333227038,
+                0.01716163133742132,
+                0.004971543457341903,
+                0.0021753802368102313,
+                -0.010562101183235669,
+                0.0003142601199040723
+              ],
+              "wall_seconds": 48.26944399997592,
+              "structure": "data/structures/elastic/eps_0.005_unload_m1_minus.extxyz"
+            },
+            "m2_plus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 22,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004789517149789811,
+              "potential_energy_eV": -652.5975774163975,
+              "delta_energy_meV_per_atom": 0.00023304088219649403,
+              "abs_delta_energy_meV_per_atom": 0.00023304088219649403,
+              "max_displacement_A": 0.0060842390765611315,
+              "rms_displacement_A": 0.0027504611934696926,
+              "stress_voigt_GPa": [
+                0.013247771084621026,
+                0.013314789271501709,
+                0.002673531778074069,
+                0.003577728070800279,
+                -0.01021600744479512,
+                0.00147132087076603
+              ],
+              "wall_seconds": 61.14230630011298,
+              "structure": "data/structures/elastic/eps_0.005_unload_m2_plus.extxyz"
+            },
+            "m2_minus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "zz",
+              "mode_index": 2,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 31,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004094064604543956,
+              "potential_energy_eV": -652.5976575285847,
+              "delta_energy_meV_per_atom": -0.0005087386291001572,
+              "abs_delta_energy_meV_per_atom": 0.0005087386291001572,
+              "max_displacement_A": 0.015601180754379992,
+              "rms_displacement_A": 0.004650788867410874,
+              "stress_voigt_GPa": [
+                0.010884920200917544,
+                0.0038321505186128964,
+                0.013910728030815481,
+                0.006563452356727901,
+                -0.007862290424109703,
+                -0.0019948365837899828
+              ],
+              "wall_seconds": 85.40575190004893,
+              "structure": "data/structures/elastic/eps_0.005_unload_m2_minus.extxyz"
+            },
+            "m3_plus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 27,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004670694023402542,
+              "potential_energy_eV": -652.5976151634584,
+              "delta_energy_meV_per_atom": -0.00011646894096075912,
+              "abs_delta_energy_meV_per_atom": 0.00011646894096075912,
+              "max_displacement_A": 0.007416528431791149,
+              "rms_displacement_A": 0.0028878582678435135,
+              "stress_voigt_GPa": [
+                0.011900548241059522,
+                0.010126540825532295,
+                0.008468837486722145,
+                -0.001773254782201005,
+                -0.011336520857729541,
+                0.0016561259087326235
+              ],
+              "wall_seconds": 65.04256029985845,
+              "structure": "data/structures/elastic/eps_0.005_unload_m3_plus.extxyz"
+            },
+            "m3_minus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "yz",
+              "mode_index": 3,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 27,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.0046456944055181,
+              "potential_energy_eV": -652.5976258520969,
+              "delta_energy_meV_per_atom": -0.00021543781645892457,
+              "abs_delta_energy_meV_per_atom": 0.00021543781645892457,
+              "max_displacement_A": 0.015956619104046145,
+              "rms_displacement_A": 0.005581073394296195,
+              "stress_voigt_GPa": [
+                0.011142040988951557,
+                0.005557458949023071,
+                0.01175087976037736,
+                0.013431702699286483,
+                -0.008041427691917442,
+                -0.0057339663525730585
+              ],
+              "wall_seconds": 73.79841629997827,
+              "structure": "data/structures/elastic/eps_0.005_unload_m3_minus.extxyz"
+            },
+            "m4_plus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 16,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004672071497485279,
+              "potential_energy_eV": -652.5976437462406,
+              "delta_energy_meV_per_atom": -0.00038112433163338145,
+              "abs_delta_energy_meV_per_atom": 0.00038112433163338145,
+              "max_displacement_A": 0.00876797545267532,
+              "rms_displacement_A": 0.0026122805587907075,
+              "stress_voigt_GPa": [
+                0.013480889600697349,
+                0.010199154176367265,
+                0.009456641722819396,
+                0.0021441514878852673,
+                -0.014661610690988184,
+                -0.0009102550045879156
+              ],
+              "wall_seconds": 44.74276949977502,
+              "structure": "data/structures/elastic/eps_0.005_unload_m4_plus.extxyz"
+            },
+            "m4_minus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "xz",
+              "mode_index": 4,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 12,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004189352023689545,
+              "potential_energy_eV": -652.5976042308009,
+              "delta_energy_meV_per_atom": -1.5240631143940308e-05,
+              "abs_delta_energy_meV_per_atom": 1.5240631143940308e-05,
+              "max_displacement_A": 0.005919505569904387,
+              "rms_displacement_A": 0.0020656437750995282,
+              "stress_voigt_GPa": [
+                0.009456891438548389,
+                0.010827209327833365,
+                0.009116481975213602,
+                0.007833753024517016,
+                -0.005594322225309976,
+                -0.0018150912663705409
+              ],
+              "wall_seconds": 34.28017749986611,
+              "structure": "data/structures/elastic/eps_0.005_unload_m4_minus.extxyz"
+            },
+            "m5_plus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "plus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 20,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004649327671794246,
+              "potential_energy_eV": -652.59765160089,
+              "delta_energy_meV_per_atom": -0.00045385256705096123,
+              "abs_delta_energy_meV_per_atom": 0.00045385256705096123,
+              "max_displacement_A": 0.009692137277023795,
+              "rms_displacement_A": 0.0027943982602045155,
+              "stress_voigt_GPa": [
+                0.008166511432211343,
+                0.008064271890628074,
+                0.013119161982389705,
+                0.00765098143549343,
+                -0.008674872810236904,
+                -0.005393172649957638
+              ],
+              "wall_seconds": 55.68427850003354,
+              "structure": "data/structures/elastic/eps_0.005_unload_m5_plus.extxyz"
+            },
+            "m5_minus": {
+              "kind": "unload",
+              "strain": 0.005,
+              "mode": "xy",
+              "mode_index": 5,
+              "sign": "minus",
+              "max_steps": 200,
+              "fmax_target_eV_per_A": 0.005,
+              "steps_taken": 18,
+              "converged": true,
+              "cap_hit": false,
+              "final_fmax_eV_per_A": 0.004882825105040473,
+              "potential_energy_eV": -652.5976299445891,
+              "delta_energy_meV_per_atom": -0.0002533312626669444,
+              "abs_delta_energy_meV_per_atom": 0.0002533312626669444,
+              "max_displacement_A": 0.009097617920139894,
+              "rms_displacement_A": 0.002958172121975099,
+              "stress_voigt_GPa": [
+                0.014940914058909573,
+                0.011526944474490639,
+                0.00532127381574379,
+                0.0022048145560290724,
+                -0.011556719807681037,
+                0.003697246676938419
+              ],
+              "wall_seconds": 48.51219190005213,
+              "structure": "data/structures/elastic/eps_0.005_unload_m5_minus.extxyz"
+            }
+          }
+        }
+      }
+    },
+    "capped_boxes": [],
+    "total_elastic_wall_seconds": 1825.4573550987989
+  },
+  "total_wall_seconds": 1832.3009617999196,
+  "artifacts": {
+    "glass_quenched": "data/structures/glass_quenched.extxyz",
+    "glass_p0": "data/structures/glass_p0.extxyz",
+    "p0_summary": "results/step4_p0_summary.json",
+    "rdf_csv": "results/glass_p0_rdf.csv",
+    "rdf_plot": "results/glass_p0_rdf.png",
+    "nearest_neighbor_csv": "results/glass_p0_nearest_neighbor.csv",
+    "elastic_work": "results/elastic_work",
+    "pilot_results": "results/pilot_results.json"
+  }
+}

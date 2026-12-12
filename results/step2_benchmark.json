@@ -1,0 +1,105 @@
+{
+  "step": 2,
+  "tag": "production",
+  "model": {
+    "label": "mace-omat-0-medium",
+    "checkpoint_key": "medium-omat-0",
+    "device": "cpu",
+    "default_dtype": "float64",
+    "model_load_seconds": 3.9223627999890596
+  },
+  "environment": {
+    "python_version": "3.11.18",
+    "torch_version": "2.15.0+cpu",
+    "numpy_version": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch_num_threads": 6,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "6",
+      "OPENBLAS_NUM_THREADS": "6",
+      "MKL_NUM_THREADS": "6",
+      "NUMEXPR_NUM_THREADS": "6"
+    }
+  },
+  "composition": {
+    "formula": "Cu46.3Zr46.3Al7.4",
+    "counts": {
+      "Cu": 50,
+      "Zr": 50,
+      "Al": 8
+    },
+    "n_atoms": 108
+  },
+  "cell": {
+    "seed": 42,
+    "target_density_g_cm3": 7.0,
+    "density_g_cm3": 6.999999999999999,
+    "cell_length_A": 12.357158768364753,
+    "volume_A3": 1886.9303938476974,
+    "min_pair_distance_A": 2.6999999772043854,
+    "soft_sphere_sigma_A": 2.7,
+    "soft_sphere_spring_eV_A2": 5.0,
+    "pushoff_nit": 92,
+    "pushoff_success": true,
+    "pushoff_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "pushoff_energy_eV": 1.2991001272026043e-15
+  },
+  "protocol": {
+    "md_steps_timed": 100,
+    "warmup_steps_excluded": 5,
+    "timestep_fs": 2.0,
+    "temperature_K": 1500.0,
+    "friction_per_fs": 0.01,
+    "langevin_fixcm": true,
+    "lbfgs_max_steps": 50,
+    "lbfgs_fmax_eV_per_A": 0.01
+  },
+  "initial_state": {
+    "potential_energy_eV": -601.813677172916,
+    "fmax_eV_per_A": 3.5705777105638603
+  },
+  "warmup_end": {
+    "potential_energy_eV": -602.3322146814565,
+    "temperature_K": 1582.0745345698097
+  },
+  "md": {
+    "steps": 100,
+    "total_seconds": 192.51918270182796,
+    "mean_seconds_per_step": 1.9251918270182795,
+    "median_seconds_per_step": 1.908010649960488,
+    "std_seconds_per_step": 0.08585096756479123,
+    "ms_per_step": 1925.1918270182796,
+    "steps_per_second": 0.5194287581974578,
+    "final_potential_energy_eV": -615.6891962051114,
+    "final_temperature_K": 1763.9409803315039,
+    "final_fmax_eV_per_A": 4.195017822211516
+  },
+  "relaxation": {
+    "max_steps": 50,
+    "steps_taken": 50,
+    "converged": false,
+    "wall_seconds": 93.92545179999433,
+    "final_potential_energy_eV": -644.9499903369519,
+    "final_fmax_eV_per_A": 0.35007265303005214
+  },
+  "memory": {
+    "peak_rss_gb": 1.5600433349609375,
+    "measurement": "Windows PeakWorkingSetSize"
+  },
+  "projections": {
+    "basis": "mean MD step wall time; excludes model load and relaxations",
+    "2000_steps_seconds": 3850.383654036559,
+    "3000_steps_seconds": 5775.575481054839,
+    "5000_steps_seconds": 9625.959135091398,
+    "1000000_steps_seconds": 1925191.8270182796,
+    "1000000_steps_days": 22.28231281271157
+  },
+  "total_benchmark_wall_seconds": 303.02022480010055,
+  "artifacts": {
+    "initial_structure": "data/step2_initial_cell.extxyz",
+    "after_md_structure": "data/step2_after_md.extxyz",
+    "after_relax_structure": "data/step2_after_relax.extxyz",
+    "md_timings": "results/step2_md_timings.csv",
+    "benchmark_json": "results/step2_benchmark.json"
+  }
+}

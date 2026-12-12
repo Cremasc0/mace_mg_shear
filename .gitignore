@@ -1,0 +1,7 @@
+.venv_mace/
+__pycache__/
+*.pyc
+data/*.extxyz
+data/structures/*.extxyz
+data/structures/**/*.extxyz
+results/replica_work/

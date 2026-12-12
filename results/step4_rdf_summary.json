@@ -1,0 +1,34 @@
+{
+  "step": "4b",
+  "structure": "data/structures/glass_p0.extxyz",
+  "n_atoms": 108,
+  "density_g_cm3": 6.9530514299025326,
+  "rdf": {
+    "r_range_A": [
+      0.5,
+      6.033814464223011
+    ],
+    "bin_width_A": 0.05,
+    "first_peak_r_A": 2.675,
+    "first_peak_g": 3.332662644219872,
+    "first_peak_fwhm_A": 0.5160091849620688,
+    "second_peak_r_A": 3.0250000000000004,
+    "second_peak_g": 2.549428581463161,
+    "max_g_beyond_5A": 1.4089871793292998,
+    "std_g_beyond_5A": 0.14827172901267927,
+    "sharp_peak_positions_beyond_5A": [],
+    "sharp_peak_criteria": "g >= 1.5 and prominence >= 0.25 beyond 5 A",
+    "no_sharp_crystal_peaks": true,
+    "csv": "results/glass_p0_rdf.csv",
+    "plot": "results/glass_p0_rdf.png"
+  },
+  "nearest_neighbor": {
+    "cutoff_A": 3.625,
+    "mean_coordination": 12.166666666666666,
+    "std_coordination": 1.4819789749665784,
+    "min_coordination": 9,
+    "max_coordination": 15,
+    "mean_nearest_distance_A": 2.5792248144927576,
+    "csv": "results/glass_p0_nearest_neighbor.csv"
+  }
+}

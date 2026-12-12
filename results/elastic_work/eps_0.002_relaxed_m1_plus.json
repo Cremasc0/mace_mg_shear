@@ -1,0 +1,25 @@
+{
+  "kind": "relaxed",
+  "strain": 0.002,
+  "mode": "yy",
+  "mode_index": 1,
+  "sign": "plus",
+  "signed_strain": 0.002,
+  "max_steps": 200,
+  "fmax_target_eV_per_A": 0.005,
+  "steps_taken": 12,
+  "converged": true,
+  "cap_hit": false,
+  "final_fmax_eV_per_A": 0.0049389892142614675,
+  "stress_voigt_GPa": [
+    0.18818277917721432,
+    0.29821850512825143,
+    0.2029761070042853,
+    0.00653260472806899,
+    -0.005358438219267491,
+    -0.0019120675551418137
+  ],
+  "potential_energy_eV": -652.5939746441103,
+  "wall_seconds": 24.65112080005929,
+  "structure": "data/structures/elastic/eps_0.002_relaxed_m1_plus.extxyz"
+}

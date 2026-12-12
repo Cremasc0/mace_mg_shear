@@ -1,0 +1,75 @@
+{
+  "seed": 44,
+  "composition": "Cu46.3Zr46.3Al7.4",
+  "n_atoms": 108,
+  "cell": {
+    "seed": 44,
+    "target_density_g_cm3": 7.0,
+    "density_g_cm3": 6.999999999999999,
+    "cell_length_A": 12.357158768364753,
+    "volume_A3": 1886.9303938476974,
+    "min_pair_distance_A": 2.699999997027219,
+    "soft_sphere_sigma_A": 2.7,
+    "soft_sphere_spring_eV_A2": 5.0,
+    "pushoff_nit": 83,
+    "pushoff_success": true,
+    "pushoff_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "pushoff_energy_eV": 2.209356915245226e-17
+  },
+  "protocol": {
+    "ensemble": "Langevin NVT",
+    "timestep_fs": 2.0,
+    "friction_per_fs": 0.01,
+    "melt_temperature_K": 2000.0,
+    "melt_steps": 750,
+    "quench_steps": 1250,
+    "quench_start_temperature_K": 2000.0,
+    "quench_end_temperature_K": 300.0,
+    "equil_steps": 500,
+    "total_steps": 2500,
+    "total_simulated_ps": 5.0,
+    "quench_rate_K_per_s": 679999999999999.9,
+    "velocity_seed": 144,
+    "md_seed": 244
+  },
+  "initial_state": {
+    "potential_energy_eV": -603.340445864271,
+    "fmax_eV_per_A": 4.245705553360423
+  },
+  "final_state": {
+    "potential_energy_eV": -646.0050527675681,
+    "temperature_K": 302.34140972768955,
+    "fmax_eV_per_A": 1.4973696216267507,
+    "density_g_cm3": 6.999999999999999,
+    "volume_A3": 1886.9303938476974
+  },
+  "phases": {
+    "melt": {
+      "steps": 750,
+      "seconds": 1534.618490796769,
+      "simulated_ps": 1.5,
+      "mean_temperature_K": 2080.471726771565,
+      "min_temperature_K": 1643.1310996332754,
+      "max_temperature_K": 2535.1994843036878
+    },
+    "quench": {
+      "steps": 1250,
+      "seconds": 3274.8174778942484,
+      "simulated_ps": 2.5,
+      "mean_temperature_K": 1225.1543410227405,
+      "min_temperature_K": 367.0564904283862,
+      "max_temperature_K": 2284.0752086886228
+    },
+    "equil": {
+      "steps": 500,
+      "seconds": 961.5468669985421,
+      "simulated_ps": 1.0,
+      "mean_temperature_K": 309.7239995333364,
+      "min_temperature_K": 240.13767374848777,
+      "max_temperature_K": 389.42917790748214
+    }
+  },
+  "output_structure": "data/structures/seed_44_quenched.extxyz",
+  "log": "results/seed_44_quench_log.csv",
+  "wall_seconds": 5772.161359699909
+}

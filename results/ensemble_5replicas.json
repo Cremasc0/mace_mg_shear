@@ -1,0 +1,705 @@
+{
+  "scope": "tightened-protocol multi-replica Cu-Zr-Al glass ensemble; no experimental comparison and no causal claim about arXiv:2611.34156",
+  "protocol": {
+    "quench_steps": 2500,
+    "timestep_fs": 2.0,
+    "strains": [
+      "0.001",
+      "0.002",
+      "0.005"
+    ],
+    "fmax_eV_per_A": 0.001,
+    "box_max_steps": 300,
+    "p0_max_steps": {
+      "seed42": 400,
+      "replicas": 1000
+    },
+    "threads": 6,
+    "dtype": "float64"
+  },
+  "replicas": [
+    {
+      "seed": 42,
+      "source": "results/convergence_check.json",
+      "p0_density_g_cm3": 6.953744626764376,
+      "p0_residual_stress_GPa": 0.0041281810316447076,
+      "p0_pressure_GPa": 0.0010960186633343263,
+      "p0_steps": 52,
+      "p0_converged": true,
+      "p0_fmax_eV_per_A": 0.0009902317296263733,
+      "quench_rate_K_per_s": 680000000000000.0,
+      "strains": {
+        "0.001": {
+          "B_fixed_GPa": 113.82395207434664,
+          "B_relaxed_GPa": 109.36611966968331,
+          "G_fixed_GPa": 42.246213228489445,
+          "G_relaxed_GPa": 22.295691118761226,
+          "delta_G_percent": -47.224403289888826,
+          "B_over_G_fixed": 2.6942995212074425,
+          "B_over_G_relaxed": 4.905258109610904,
+          "poisson_fixed": 0.33485448070425344,
+          "poisson_relaxed": 0.404554496099626,
+          "max_unloading_abs_delta_energy_meV_per_atom": 1.7556270971976187e-05,
+          "max_unloading_displacement_A": 0.002408398266380873,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 25.416666666666668,
+            "relaxed_min": 16,
+            "relaxed_max": 34,
+            "unload_mean_per_box": 20.0,
+            "unload_min": 12,
+            "unload_max": 27,
+            "combined_mean_per_box": 22.708333333333332
+          }
+        },
+        "0.002": {
+          "B_fixed_GPa": 113.8268377487031,
+          "B_relaxed_GPa": 109.39042936545495,
+          "G_fixed_GPa": 42.246863100019034,
+          "G_relaxed_GPa": 21.692265694940836,
+          "delta_G_percent": -48.6535470252913,
+          "B_over_G_fixed": 2.694326380617164,
+          "B_over_G_relaxed": 5.042830975049667,
+          "poisson_fixed": 0.3348559457669043,
+          "poisson_relaxed": 0.4069968901024184,
+          "max_unloading_abs_delta_energy_meV_per_atom": 2.720112017110902e-05,
+          "max_unloading_displacement_A": 0.0039541034354422955,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 38.25,
+            "relaxed_min": 25,
+            "relaxed_max": 51,
+            "unload_mean_per_box": 36.5,
+            "unload_min": 22,
+            "unload_max": 47,
+            "combined_mean_per_box": 37.375
+          }
+        },
+        "0.005": {
+          "B_fixed_GPa": 113.84309422525985,
+          "B_relaxed_GPa": 109.33821297405989,
+          "G_fixed_GPa": 42.24944985406495,
+          "G_relaxed_GPa": 21.458503154072076,
+          "delta_G_percent": -49.20998207505065,
+          "B_over_G_fixed": 2.694546192163178,
+          "B_over_G_relaxed": 5.095332707459201,
+          "poisson_fixed": 0.33486793454306607,
+          "poisson_relaxed": 0.4078963420768825,
+          "max_unloading_abs_delta_energy_meV_per_atom": 5.8446823282388825e-05,
+          "max_unloading_displacement_A": 0.0036705994969527954,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 56.083333333333336,
+            "relaxed_min": 44,
+            "relaxed_max": 72,
+            "unload_mean_per_box": 53.75,
+            "unload_min": 40,
+            "unload_max": 72,
+            "combined_mean_per_box": 54.916666666666664
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "source": "results/seed_43_elastic.json",
+      "p0_density_g_cm3": 6.923762617381523,
+      "p0_residual_stress_GPa": 0.005009458488848139,
+      "p0_pressure_GPa": -0.0016617215836406678,
+      "p0_steps": 617,
+      "p0_converged": true,
+      "p0_fmax_eV_per_A": 0.001007244050791225,
+      "quench_rate_K_per_s": 679999999999999.9,
+      "strains": {
+        "0.001": {
+          "B_fixed_GPa": 112.87728991638872,
+          "B_relaxed_GPa": 107.92494912464952,
+          "G_fixed_GPa": 42.33725241837557,
+          "G_relaxed_GPa": 21.427485598479493,
+          "delta_G_percent": -49.38857773118183,
+          "B_over_G_fixed": 2.6661458519069314,
+          "B_over_G_relaxed": 5.03675284851471,
+          "poisson_fixed": 0.3333043941560312,
+          "poisson_relaxed": 0.40689162462790646,
+          "max_unloading_abs_delta_energy_meV_per_atom": 3.256527149999413e-05,
+          "max_unloading_displacement_A": 0.004755132616436588,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 26.833333333333332,
+            "relaxed_min": 21,
+            "relaxed_max": 35,
+            "unload_mean_per_box": 18.666666666666668,
+            "unload_min": 15,
+            "unload_max": 22,
+            "combined_mean_per_box": 22.75
+          }
+        },
+        "0.002": {
+          "B_fixed_GPa": 112.8788888616617,
+          "B_relaxed_GPa": 107.76860478466453,
+          "G_fixed_GPa": 42.33722692592154,
+          "G_relaxed_GPa": 20.729552151137653,
+          "delta_G_percent": -51.03705732213248,
+          "B_over_G_fixed": 2.6661852241567114,
+          "B_over_G_relaxed": 5.198790789059575,
+          "poisson_fixed": 0.33330658223418597,
+          "poisson_relaxed": 0.40961880302430265,
+          "max_unloading_abs_delta_energy_meV_per_atom": 3.548892432600378e-05,
+          "max_unloading_displacement_A": 0.0073371114611099665,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 41.75,
+            "relaxed_min": 33,
+            "relaxed_max": 51,
+            "unload_mean_per_box": 38.666666666666664,
+            "unload_min": 27,
+            "unload_max": 46,
+            "combined_mean_per_box": 40.208333333333336
+          }
+        },
+        "0.005": {
+          "B_fixed_GPa": 112.89172994736337,
+          "B_relaxed_GPa": 107.85364194331798,
+          "G_fixed_GPa": 42.33795404514217,
+          "G_relaxed_GPa": 20.45047508285183,
+          "delta_G_percent": -51.69706344088607,
+          "B_over_G_fixed": 2.6664427342661474,
+          "B_over_G_relaxed": 5.273894200812753,
+          "poisson_fixed": 0.3333208917157218,
+          "poisson_relaxed": 0.41082937209963893,
+          "max_unloading_abs_delta_energy_meV_per_atom": 2.9825180810668694e-05,
+          "max_unloading_displacement_A": 0.006565017102183286,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 58.083333333333336,
+            "relaxed_min": 43,
+            "relaxed_max": 70,
+            "unload_mean_per_box": 57.916666666666664,
+            "unload_min": 43,
+            "unload_max": 71,
+            "combined_mean_per_box": 58.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "source": "results/seed_44_elastic.json",
+      "p0_density_g_cm3": 6.955699055037343,
+      "p0_residual_stress_GPa": 0.00772141801071715,
+      "p0_pressure_GPa": -0.0004866153140011687,
+      "p0_steps": 329,
+      "p0_converged": true,
+      "p0_fmax_eV_per_A": 0.0008069763156442659,
+      "quench_rate_K_per_s": 679999999999999.9,
+      "strains": {
+        "0.001": {
+          "B_fixed_GPa": 113.47369535753977,
+          "B_relaxed_GPa": 109.31889039488401,
+          "G_fixed_GPa": 43.09693162045114,
+          "G_relaxed_GPa": 23.336494676132325,
+          "delta_G_percent": -45.851145780739834,
+          "B_over_G_fixed": 2.632987804256862,
+          "B_over_G_relaxed": 4.684460623243952,
+          "poisson_fixed": 0.3314410420153652,
+          "poisson_relaxed": 0.40035461712320736,
+          "max_unloading_abs_delta_energy_meV_per_atom": 3.4593284681250225e-05,
+          "max_unloading_displacement_A": 0.0025416682587435556,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 23.833333333333332,
+            "relaxed_min": 13,
+            "relaxed_max": 34,
+            "unload_mean_per_box": 18.333333333333332,
+            "unload_min": 12,
+            "unload_max": 29,
+            "combined_mean_per_box": 21.083333333333332
+          }
+        },
+        "0.002": {
+          "B_fixed_GPa": 113.47570255281234,
+          "B_relaxed_GPa": 109.18642594960788,
+          "G_fixed_GPa": 43.09714483136959,
+          "G_relaxed_GPa": 22.654788651464205,
+          "delta_G_percent": -47.43320296481864,
+          "B_over_G_fixed": 2.633021352036656,
+          "B_over_G_relaxed": 4.819573805317801,
+          "poisson_fixed": 0.33144294832105164,
+          "poisson_relaxed": 0.4029673955795594,
+          "max_unloading_abs_delta_energy_meV_per_atom": 4.123251705499974e-05,
+          "max_unloading_displacement_A": 0.003124306579650985,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 38.166666666666664,
+            "relaxed_min": 29,
+            "relaxed_max": 51,
+            "unload_mean_per_box": 35.916666666666664,
+            "unload_min": 26,
+            "unload_max": 47,
+            "combined_mean_per_box": 37.041666666666664
+          }
+        },
+        "0.005": {
+          "B_fixed_GPa": 113.48830557926179,
+          "B_relaxed_GPa": 109.14242796362173,
+          "G_fixed_GPa": 43.09770117822918,
+          "G_relaxed_GPa": 22.411504282025547,
+          "delta_G_percent": -47.99837655065758,
+          "B_over_G_fixed": 2.633279791651404,
+          "B_over_G_relaxed": 4.869928702249409,
+          "poisson_fixed": 0.33145763234544695,
+          "poisson_relaxed": 0.40390643473637744,
+          "max_unloading_abs_delta_energy_meV_per_atom": 0.00010929971633939001,
+          "max_unloading_displacement_A": 0.005885774352854216,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 56.416666666666664,
+            "relaxed_min": 47,
+            "relaxed_max": 69,
+            "unload_mean_per_box": 51.833333333333336,
+            "unload_min": 42,
+            "unload_max": 65,
+            "combined_mean_per_box": 54.125
+          }
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "source": "results/seed_45_elastic.json",
+      "p0_density_g_cm3": 6.961599915690667,
+      "p0_residual_stress_GPa": 0.005094472347996161,
+      "p0_pressure_GPa": 0.00105751573554262,
+      "p0_steps": 487,
+      "p0_converged": true,
+      "p0_fmax_eV_per_A": 0.0008630440040041775,
+      "quench_rate_K_per_s": 679999999999999.9,
+      "strains": {
+        "0.001": {
+          "B_fixed_GPa": 113.65039065209244,
+          "B_relaxed_GPa": 109.47719982492156,
+          "G_fixed_GPa": 42.63577112235987,
+          "G_relaxed_GPa": 23.41090304145525,
+          "delta_G_percent": -45.09093555674509,
+          "B_over_G_fixed": 2.6656112381767083,
+          "B_over_G_relaxed": 4.6763339129235195,
+          "poisson_fixed": 0.33327467778164444,
+          "poisson_relaxed": 0.4001929718239086,
+          "max_unloading_abs_delta_energy_meV_per_atom": 5.312731824839526e-05,
+          "max_unloading_displacement_A": 0.002777381984233702,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 26.833333333333332,
+            "relaxed_min": 16,
+            "relaxed_max": 38,
+            "unload_mean_per_box": 22.5,
+            "unload_min": 16,
+            "unload_max": 36,
+            "combined_mean_per_box": 24.666666666666668
+          }
+        },
+        "0.002": {
+          "B_fixed_GPa": 113.65308932250912,
+          "B_relaxed_GPa": 109.53279154113704,
+          "G_fixed_GPa": 42.636271822745755,
+          "G_relaxed_GPa": 22.933645534316547,
+          "delta_G_percent": -46.210950081048544,
+          "B_over_G_fixed": 2.6656432296661796,
+          "B_over_G_relaxed": 4.776074147358678,
+          "poisson_fixed": 0.3332764563188481,
+          "poisson_relaxed": 0.40214129487823097,
+          "max_unloading_abs_delta_energy_meV_per_atom": 8.149649488586874e-05,
+          "max_unloading_displacement_A": 0.002642970097897635,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 38.166666666666664,
+            "relaxed_min": 30,
+            "relaxed_max": 52,
+            "unload_mean_per_box": 34.666666666666664,
+            "unload_min": 30,
+            "unload_max": 49,
+            "combined_mean_per_box": 36.416666666666664
+          }
+        },
+        "0.005": {
+          "B_fixed_GPa": 113.67176214949731,
+          "B_relaxed_GPa": 109.5972771033958,
+          "G_fixed_GPa": 42.63987869041894,
+          "G_relaxed_GPa": 22.71348176380397,
+          "delta_G_percent": -46.73183306005131,
+          "B_over_G_fixed": 2.6658556647122693,
+          "B_over_G_relaxed": 4.825208140393921,
+          "poisson_fixed": 0.33328826548582935,
+          "poisson_relaxed": 0.40307337790215925,
+          "max_unloading_abs_delta_energy_meV_per_atom": 1.9692399283249636e-05,
+          "max_unloading_displacement_A": 0.0028298135220625052,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 55.75,
+            "relaxed_min": 47,
+            "relaxed_max": 65,
+            "unload_mean_per_box": 53.833333333333336,
+            "unload_min": 45,
+            "unload_max": 65,
+            "combined_mean_per_box": 54.791666666666664
+          }
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "source": "results/seed_46_elastic.json",
+      "p0_density_g_cm3": 6.976945640476386,
+      "p0_residual_stress_GPa": 0.007720366524566115,
+      "p0_pressure_GPa": 0.00024576991154896837,
+      "p0_steps": 596,
+      "p0_converged": true,
+      "p0_fmax_eV_per_A": 0.0008323390493246016,
+      "quench_rate_K_per_s": 679999999999999.9,
+      "strains": {
+        "0.001": {
+          "B_fixed_GPa": 114.68914861477606,
+          "B_relaxed_GPa": 110.87222220699022,
+          "G_fixed_GPa": 43.249541626044795,
+          "G_relaxed_GPa": 23.7895196904852,
+          "delta_G_percent": -44.99474723644425,
+          "B_over_G_fixed": 2.6518003267278667,
+          "B_over_G_relaxed": 4.660549000126909,
+          "poisson_fixed": 0.332503312434677,
+          "poisson_relaxed": 0.39987749678243784,
+          "max_unloading_abs_delta_energy_meV_per_atom": 3.80065930332623e-05,
+          "max_unloading_displacement_A": 0.004533654627376446,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 23.083333333333332,
+            "relaxed_min": 16,
+            "relaxed_max": 41,
+            "unload_mean_per_box": 18.5,
+            "unload_min": 12,
+            "unload_max": 24,
+            "combined_mean_per_box": 20.791666666666668
+          }
+        },
+        "0.002": {
+          "B_fixed_GPa": 114.69105704102392,
+          "B_relaxed_GPa": 110.91484260454703,
+          "G_fixed_GPa": 43.24962420252642,
+          "G_relaxed_GPa": 22.94127614456486,
+          "delta_G_percent": -46.956126052940945,
+          "B_over_G_fixed": 2.6518393894928747,
+          "B_over_G_relaxed": 4.834728543678877,
+          "poisson_fixed": 0.3325055042287048,
+          "poisson_relaxed": 0.4032519323686846,
+          "max_unloading_abs_delta_energy_meV_per_atom": 5.901426902710227e-05,
+          "max_unloading_displacement_A": 0.007798813064838752,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 37.25,
+            "relaxed_min": 25,
+            "relaxed_max": 57,
+            "unload_mean_per_box": 33.166666666666664,
+            "unload_min": 25,
+            "unload_max": 57,
+            "combined_mean_per_box": 35.208333333333336
+          }
+        },
+        "0.005": {
+          "B_fixed_GPa": 114.70675156779438,
+          "B_relaxed_GPa": 110.93459455905176,
+          "G_fixed_GPa": 43.251787453419496,
+          "G_relaxed_GPa": 22.54457675207972,
+          "delta_G_percent": -47.875965180954985,
+          "B_over_G_fixed": 2.652069621199566,
+          "B_over_G_relaxed": 4.9206776325405235,
+          "poisson_fixed": 0.33251842126007713,
+          "poisson_relaxed": 0.40483461050088637,
+          "max_unloading_abs_delta_energy_meV_per_atom": 8.909528206560126e-05,
+          "max_unloading_displacement_A": 0.009170161776588229,
+          "lbfgs_steps": {
+            "relaxed_mean_per_box": 56.333333333333336,
+            "relaxed_min": 39,
+            "relaxed_max": 80,
+            "unload_mean_per_box": 54.0,
+            "unload_min": 39,
+            "unload_max": 75,
+            "combined_mean_per_box": 55.166666666666664
+          }
+        }
+      }
+    }
+  ],
+  "statistics": {
+    "n": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "density_g_cm3": {
+      "n": 5,
+      "mean": 6.954350371070059,
+      "sd": 0.0193707166043795,
+      "sem": 0.008662847820055292,
+      "min": 6.923762617381523,
+      "max": 6.976945640476386
+    },
+    "residual_stress_GPa": {
+      "n": 5,
+      "mean": 0.005934779280754455,
+      "sd": 0.001673807881712222,
+      "sem": 0.000748549640956691,
+      "min": 0.0041281810316447076,
+      "max": 0.00772141801071715
+    },
+    "strains": {
+      "0.001": {
+        "B_fixed_GPa": {
+          "n": 5,
+          "mean": 113.70289532302873,
+          "sd": 0.6565561561370007,
+          "sem": 0.29362083923365984,
+          "min": 112.87728991638872,
+          "max": 114.68914861477606
+        },
+        "B_relaxed_GPa": {
+          "n": 5,
+          "mean": 109.39187624422573,
+          "sd": 1.0436198772038998,
+          "sem": 0.4667209976195806,
+          "min": 107.92494912464952,
+          "max": 110.87222220699022
+        },
+        "G_fixed_GPa": {
+          "n": 5,
+          "mean": 42.71314200314416,
+          "sd": 0.4473032359406684,
+          "sem": 0.2000400884237923,
+          "min": 42.246213228489445,
+          "max": 43.249541626044795
+        },
+        "G_relaxed_GPa": {
+          "n": 5,
+          "mean": 22.8520188250627,
+          "sd": 0.9701509831861882,
+          "sem": 0.43386470936851446,
+          "min": 21.427485598479493,
+          "max": 23.7895196904852
+        },
+        "delta_G_percent": {
+          "n": 5,
+          "mean": -46.50996191899996,
+          "sd": 1.839864500555663,
+          "sem": 0.8228124185262324,
+          "min": -49.38857773118183,
+          "max": -44.99474723644425
+        },
+        "B_over_G_fixed": {
+          "n": 5,
+          "mean": 2.6621689484551623,
+          "sd": 0.022467122191254667,
+          "sem": 0.010047602495687893,
+          "min": 2.632987804256862,
+          "max": 2.6942995212074425
+        },
+        "B_over_G_relaxed": {
+          "n": 5,
+          "mean": 4.7926708988839986,
+          "sd": 0.16952273619078062,
+          "sem": 0.07581287237086984,
+          "min": 4.660549000126909,
+          "max": 5.03675284851471
+        },
+        "poisson_fixed": {
+          "n": 5,
+          "mean": 0.3330755814183943,
+          "sd": 0.0012505686856160803,
+          "sem": 0.0005592713183140238,
+          "min": 0.3314410420153652,
+          "max": 0.33485448070425344
+        },
+        "poisson_relaxed": {
+          "n": 5,
+          "mean": 0.40237424129141725,
+          "sd": 0.003171388286355423,
+          "sem": 0.001418287958267459,
+          "min": 0.39987749678243784,
+          "max": 0.40689162462790646
+        },
+        "max_unloading_abs_delta_energy_meV_per_atom": {
+          "n": 5,
+          "mean": 3.516974768697562e-05,
+          "sd": 1.2726666882794417e-05,
+          "sem": 5.691538455384733e-06,
+          "min": 1.7556270971976187e-05,
+          "max": 5.312731824839526e-05
+        }
+      },
+      "0.002": {
+        "B_fixed_GPa": {
+          "n": 5,
+          "mean": 113.70511510534203,
+          "sd": 0.6566742932243224,
+          "sem": 0.29367367174524284,
+          "min": 112.8788888616617,
+          "max": 114.69105704102392
+        },
+        "B_relaxed_GPa": {
+          "n": 5,
+          "mean": 109.35861884908229,
+          "sd": 1.1192604179052752,
+          "sem": 0.5005484757922036,
+          "min": 107.76860478466453,
+          "max": 110.91484260454703
+        },
+        "G_fixed_GPa": {
+          "n": 5,
+          "mean": 42.71342617651647,
+          "sd": 0.44718790904494754,
+          "sem": 0.19998851266809914,
+          "min": 42.246863100019034,
+          "max": 43.24962420252642
+        },
+        "G_relaxed_GPa": {
+          "n": 5,
+          "mean": 22.19030563528482,
+          "sd": 0.963600008723257,
+          "sem": 0.4309350245249186,
+          "min": 20.729552151137653,
+          "max": 22.94127614456486
+        },
+        "delta_G_percent": {
+          "n": 5,
+          "mean": -48.05817668924638,
+          "sd": 1.8871638485612827,
+          "sem": 0.8439653300126293,
+          "min": -51.03705732213248,
+          "max": -46.210950081048544
+        },
+        "B_over_G_fixed": {
+          "n": 5,
+          "mean": 2.662203115193917,
+          "sd": 0.022464293179394246,
+          "sem": 0.010046337323122082,
+          "min": 2.633021352036656,
+          "max": 2.694326380617164
+        },
+        "B_over_G_relaxed": {
+          "n": 5,
+          "mean": 4.934399652092919,
+          "sd": 0.18017095735310007,
+          "sem": 0.08057490164254946,
+          "min": 4.776074147358678,
+          "max": 5.198790789059575
+        },
+        "poisson_fixed": {
+          "n": 5,
+          "mean": 0.33307748737393894,
+          "sd": 0.0012503869386498404,
+          "sem": 0.0005591900385997804,
+          "min": 0.33144294832105164,
+          "max": 0.3348559457669043
+        },
+        "poisson_relaxed": {
+          "n": 5,
+          "mean": 0.4049952631906392,
+          "sd": 0.003189052187504344,
+          "sem": 0.0014261874950108238,
+          "min": 0.40214129487823097,
+          "max": 0.40961880302430265
+        },
+        "max_unloading_abs_delta_energy_meV_per_atom": {
+          "n": 5,
+          "mean": 4.888666509301671e-05,
+          "sd": 2.1646695238376e-05,
+          "sem": 9.68069640824595e-06,
+          "min": 2.720112017110902e-05,
+          "max": 8.149649488586874e-05
+        }
+      },
+      "0.005": {
+        "B_fixed_GPa": {
+          "n": 5,
+          "mean": 113.72032869383534,
+          "sd": 0.6578128114357126,
+          "sem": 0.29418283256810085,
+          "min": 112.89172994736337,
+          "max": 114.70675156779438
+        },
+        "B_relaxed_GPa": {
+          "n": 5,
+          "mean": 109.37323090868944,
+          "sd": 1.101328745755723,
+          "sem": 0.4925291882168759,
+          "min": 107.85364194331798,
+          "max": 110.93459455905176
+        },
+        "G_fixed_GPa": {
+          "n": 5,
+          "mean": 42.71535424425495,
+          "sd": 0.44697431025999795,
+          "sem": 0.19989298838748742,
+          "min": 42.24944985406495,
+          "max": 43.251787453419496
+        },
+        "G_relaxed_GPa": {
+          "n": 5,
+          "mean": 21.915708206966627,
+          "sd": 0.9531102522086449,
+          "sem": 0.4262438627980998,
+          "min": 20.45047508285183,
+          "max": 22.71348176380397
+        },
+        "delta_G_percent": {
+          "n": 5,
+          "mean": -48.70264406152012,
+          "sd": 1.8899355796848538,
+          "sem": 0.8452048858541606,
+          "min": -51.69706344088607,
+          "max": -46.73183306005131
+        },
+        "B_over_G_fixed": {
+          "n": 5,
+          "mean": 2.662438800798513,
+          "sd": 0.022451941577837742,
+          "sem": 0.010040813518979815,
+          "min": 2.633279791651404,
+          "max": 2.694546192163178
+        },
+        "B_over_G_relaxed": {
+          "n": 5,
+          "mean": 4.997008276691162,
+          "sd": 0.18562353095110656,
+          "sem": 0.08301336668604209,
+          "min": 4.825208140393921,
+          "max": 5.273894200812753
+        },
+        "poisson_fixed": {
+          "n": 5,
+          "mean": 0.3330906290700283,
+          "sd": 0.0012494994861548564,
+          "sem": 0.0005587931577786632,
+          "min": 0.33145763234544695,
+          "max": 0.33486793454306607
+        },
+        "poisson_relaxed": {
+          "n": 5,
+          "mean": 0.4061080274631889,
+          "sd": 0.0032080704319953786,
+          "sem": 0.0014346927125097565,
+          "min": 0.40307337790215925,
+          "max": 0.41082937209963893
+        },
+        "max_unloading_abs_delta_energy_meV_per_atom": {
+          "n": 5,
+          "mean": 6.127188035625968e-05,
+          "sd": 3.8100340608661106e-05,
+          "sem": 1.703899031337239e-05,
+          "min": 1.9692399283249636e-05,
+          "max": 0.00010929971633939001
+        }
+      }
+    }
+  },
+  "stz_flags": [],
+  "stz_threshold_meV_per_atom": 0.5,
+  "global_max_unloading": {
+    "seed": 44,
+    "strain": "0.005",
+    "value": 0.00010929971633939001
+  },
+  "mean_gap_0.002_to_0.005_GPa": 0.27459742831819156,
+  "artifacts": {
+    "seed42": "results/convergence_check.json",
+    "seeds43_46": "results/seed_<S>_elastic.json",
+    "ensemble_json": "results/ensemble_5replicas.json",
+    "ensemble_report": "ENSEMBLE_REPORT.md"
+  }
+}

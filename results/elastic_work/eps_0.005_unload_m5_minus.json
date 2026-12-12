@@ -1,0 +1,28 @@
+{
+  "kind": "unload",
+  "strain": 0.005,
+  "mode": "xy",
+  "mode_index": 5,
+  "sign": "minus",
+  "max_steps": 200,
+  "fmax_target_eV_per_A": 0.005,
+  "steps_taken": 18,
+  "converged": true,
+  "cap_hit": false,
+  "final_fmax_eV_per_A": 0.004882825105040473,
+  "potential_energy_eV": -652.5976299445891,
+  "delta_energy_meV_per_atom": -0.0002533312626669444,
+  "abs_delta_energy_meV_per_atom": 0.0002533312626669444,
+  "max_displacement_A": 0.009097617920139894,
+  "rms_displacement_A": 0.002958172121975099,
+  "stress_voigt_GPa": [
+    0.014940914058909573,
+    0.011526944474490639,
+    0.00532127381574379,
+    0.0022048145560290724,
+    -0.011556719807681037,
+    0.003697246676938419
+  ],
+  "wall_seconds": 48.51219190005213,
+  "structure": "data/structures/elastic/eps_0.005_unload_m5_minus.extxyz"
+}
