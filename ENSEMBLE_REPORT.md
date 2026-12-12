@@ -106,7 +106,7 @@ No replica exceeded the `|ΔE_return| > 0.5 meV/atom` flag at any strain.
 
 The per-replica column is each replica's maximum unloading error; the statistics row labeled `mean max |ΔE|` is the mean of those per-replica maxima. The global maximum is **0.000109 meV/atom** (seed 44, ε = 0.005).
 
-The 5-replica mean G_relaxed gap from ε=0.002 to ε=0.005 is **0.2746 GPa**; the direct seed-42 0.001-vs-0.005 comparison is 0.234 GPa.
+The 5-replica mean G_relaxed gap from ε=0.002 to ε=0.005 is **0.275 GPa**; the direct seed-42 0.001-vs-0.005 comparison is 0.234 GPa.
 
 ## Notes
 

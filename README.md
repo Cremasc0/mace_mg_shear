@@ -18,7 +18,7 @@ less affected: **113.70 ± 0.66 GPa fixed → 109.39 ± 1.04 GPa relaxed** at
 The earlier apparent 0.002→0.005 softening was largely a
 **LBFGS stopping-tolerance artifact**: tightening `fmax` from 0.005 to
 0.001 eV/Å collapsed the seed-42 0.002→0.005 relaxed-G gap from **3.760 GPa to
-0.234 GPa** (the 5-replica mean gap is 0.2746 GPa). The final ensemble
+0.234 GPa** (the 5-replica mean gap is 0.275 GPa). The final ensemble
 therefore uses the tightened `fmax = 0.001 eV/Å` protocol throughout.
 
 ## Five-replica headline table
@@ -82,7 +82,7 @@ in [`requirements.txt`](requirements.txt).
 ```text
 python -m venv .venv_mace
 .venv_mace/Scripts/python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv_mace/Scripts/python.exe -m pip install -r requirements.txt
+.venv_mace/Scripts/python.exe -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 .venv_mace/Scripts/python.exe scripts/run_replicas.py --seeds 43 44 45 46
 .venv_mace/Scripts/python.exe scripts/summarize_ensemble.py
 .venv_mace/Scripts/python.exe scripts/plot_ensemble.py
@@ -95,6 +95,12 @@ loads the model. Seed 42 is the tightened
 checkpoints are resumable, and the script skips seeds whose
 `results/seed_<S>_elastic.json` is complete.
 
+Structure checkpoints (`*.extxyz`) are intentionally gitignored. A fresh clone
+can run `summarize_ensemble.py` from the committed JSON, but rerunning
+`convergence_check.py` requires regenerating `data/structures/glass_p0.extxyz`
+through the seed-42 pipeline (`step2_benchmark.py` → `step3_quench.py` →
+`step4_elastic.py --stage p0`).
+
 ## Repository map
 
 | Path | Purpose |
@@ -105,6 +111,9 @@ checkpoints are resumable, and the script skips seeds whose
 | [`BATCH1_CHECK.md`](BATCH1_CHECK.md) | Interim three-replica consistency check |
 | [`PILOT_REPORT.md`](PILOT_REPORT.md) | Original single-glass pilot report |
 | [`STEP2_BENCHMARK.md`](STEP2_BENCHMARK.md) | CPU timing and memory benchmark |
+| [`requirements.txt`](requirements.txt) | Full pinned Python environment |
+| [`requirements-step2.txt`](requirements-step2.txt) | Step-2-only pinned environment |
+| [`LICENSE`](LICENSE) | MIT license |
 | [`scripts/`](scripts/) | Quench, elastic, convergence, replica, aggregation, plotting |
 | [`figures/01_ensemble_moduli.png`](figures/01_ensemble_moduli.png) | 300-DPI summary figure |
 
@@ -119,3 +128,7 @@ checkpoints are resumable, and the script skips seeds whose
   a global search.
 - This is a feasibility/effect-size pilot, not a replication of
   arXiv:2611.34156, and it makes no causal claim about that work.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).

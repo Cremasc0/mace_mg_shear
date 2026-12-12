@@ -331,7 +331,7 @@ def write_report(payload: dict, path: Path) -> None:
     lines.append("")
     lines.append(
         f"The 5-replica mean G_relaxed gap from ε=0.002 to ε=0.005 is "
-        f"**{fmt(payload['mean_gap_0.002_to_0.005_GPa'], 4)} GPa**; the direct "
+        f"**{fmt(payload['mean_gap_0.002_to_0.005_GPa'], 3)} GPa**; the direct "
         "seed-42 0.001-vs-0.005 comparison is 0.234 GPa."
     )
     lines.append("")
